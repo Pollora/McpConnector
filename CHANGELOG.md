@@ -9,7 +9,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
-- Development only: `antecedent/patchwork` is required from its `master` branch, locked on commit `d588654` (antecedent/patchwork#235) and aliased as 2.2.6, so that Pest mutants are no longer counted as caught when tests hang. This pin is temporary until the next Patchwork release
+- Development only: `antecedent/patchwork` 2.2.6 or later is required (it holds antecedent/patchwork#235), so that a mutation score is not computed from broken test runs
 
 ## 1.8.0
 
