@@ -160,10 +160,11 @@ wp i18n update-po languages/amphibee-mcp-connector.pot languages/
 wp i18n make-mo languages/
 ```
 
-CI regenerates the template and compares it to the committed one, after stripping
-`POT-Creation-Date` and the `#:` reference lines — the only two that move on
-their own and say nothing about the strings. Without that guard a stale `.pot`
-goes unnoticed until a translator finds it.
+CI regenerates the template and compares it to the committed one. It ignores what
+moves on its own and says nothing about the strings: `POT-Creation-Date`,
+`X-Generator`, the order of the header lines (it differs between WP-CLI releases)
+and the `#:` reference lines. Without that guard a stale `.pot` goes unnoticed
+until a translator finds it.
 
 ⚠️ **"ability" and "capability" must never be rendered by the same word.** They
 are separate concepts on separate panels — Tools decides which abilities exist,
