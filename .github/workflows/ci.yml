@@ -56,10 +56,17 @@ jobs:
             --headers='{"Report-Msgid-Bugs-To":"https://amphibee.fr","Last-Translator":"AmphiBee","Language-Team":"AmphiBee"}'
 
           # What this check is for: catching a string that was added, changed or
-          # removed without the template following. Two kinds of line move on
-          # their own and say nothing about that.
+          # removed without the template following. Some lines move on their
+          # own and say nothing about that.
           #
           #   POT-Creation-Date  changes on every run.
+          #   X-Generator        names the WP-CLI release that ran. The runner
+          #                      installs the latest one, contributors have
+          #                      whichever they have.
+          #   header order       differs between WP-CLI releases (2.12 and 3.0
+          #                      do not agree), so the header is compared sorted.
+          #                      Its other values still have to match: a version
+          #                      bump alone must fail on Project-Id-Version.
           #   #: file.php:123    records where each string sits, so inserting a
           #                      line anywhere shifts every reference below it.
           #                      A commit that touches no string at all then
@@ -68,10 +75,26 @@ jobs:
           # Dropping the references costs the guarantee that they point at the
           # current line. Nothing reads them but a translator opening the file,
           # and `wp i18n make-pot` refreshes them whenever it next runs.
-          strip() { grep -vE '^"POT-Creation-Date:|^#: ' "$1"; }
+          normalise() {
+            # The header ends at the first blank line. Everything after it keeps
+            # its order.
+            sed '/^$/q' "$1" | grep -vE '^"(POT-Creation-Date|X-Generator):' | LC_ALL=C sort
+            sed '1,/^$/d' "$1" | grep -v '^#: '
+          }
+          matches_source() { diff -u <(normalise "$1") <(normalise /tmp/regenerated.pot); }
 
-          if ! diff -u <(strip languages/amphibee-mcp-connector.pot) <(strip /tmp/regenerated.pot); then
+          if ! matches_source languages/amphibee-mcp-connector.pot; then
             echo '::error file=languages/amphibee-mcp-connector.pot::out of date — run `wp i18n make-pot` and commit the result'
+            exit 1
+          fi
+
+          # Proof that the comparison still bites: the same template with one
+          # string taken out has to be rejected.
+          awk '!removed && /^msgid ".+"$/ { removed = 1; next } { print }' \
+            languages/amphibee-mcp-connector.pot > /tmp/stale.pot
+
+          if matches_source /tmp/stale.pot > /dev/null; then
+            echo '::error::the translation template check accepted a stale template'
             exit 1
           fi
 
