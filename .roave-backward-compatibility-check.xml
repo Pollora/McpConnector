@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Configuration of the QA-05 job (roave/backward-compatibility-check), read from the repository root.
+
+  The tool reflects the source of the previous release and of this checkout without loading WordPress,
+  so a constant WordPress defines at run time (HOUR_IN_SECONDS, DAY_IN_SECONDS) cannot be located when a
+  class constant is built from it. The tool then reports the expression as a "backwards-incompatible
+  change", although nothing about the API changed: both sides use the same WordPress constant.
+
+  The tool reports each as "[BC] SKIPPED: Could not locate constant ...", which is what the patterns match.
+  Each entry below ignores exactly one of those messages (same class, same file, same constant) and
+  nothing else: a real break reported for the same classes is still reported. If a line moves, the
+  message changes and the entry must follow it; if the expression changes, the tool reports it again.
+  Delete an entry when the constant it covers is no longer used in a class constant.
+-->
+<roave-bc-check
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="vendor/roave/backward-compatibility-check/Resources/schema.xsd">
+    <baseline>
+        <!-- WordPress constant HOUR_IN_SECONDS, defined by wp-includes/default-constants.php, in TokenRepository::ACCESS_TTL -->
+        <ignored-regex>#^\[BC\] SKIPPED: Could not locate constant "HOUR_IN_SECONDS" while evaluating expression in class Pollora\\McpConnector\\OAuth\\TokenRepository in file /src/OAuth/TokenRepository\.php \(line 56\)$#</ignored-regex>
+        <!-- WordPress constant DAY_IN_SECONDS, in TokenRepository::REFRESH_TTL -->
+        <ignored-regex>#^\[BC\] SKIPPED: Could not locate constant "DAY_IN_SECONDS" while evaluating expression in class Pollora\\McpConnector\\OAuth\\TokenRepository in file /src/OAuth/TokenRepository\.php \(line 63\)$#</ignored-regex>
+        <!-- WordPress constant DAY_IN_SECONDS, in TokenRepository::SPENT_TTL -->
+        <ignored-regex>#^\[BC\] SKIPPED: Could not locate constant "DAY_IN_SECONDS" while evaluating expression in class Pollora\\McpConnector\\OAuth\\TokenRepository in file /src/OAuth/TokenRepository\.php \(line 73\)$#</ignored-regex>
+        <!-- WordPress constant DAY_IN_SECONDS, in ClientRepository::STALE_TTL -->
+        <ignored-regex>#^\[BC\] SKIPPED: Could not locate constant "DAY_IN_SECONDS" while evaluating expression in class Pollora\\McpConnector\\OAuth\\ClientRepository in file /src/OAuth/ClientRepository\.php \(line 53\)$#</ignored-regex>
+    </baseline>
+</roave-bc-check>

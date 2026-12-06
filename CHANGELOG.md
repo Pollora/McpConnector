@@ -9,6 +9,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- Development only: the QA-05 job (API compatibility check) no longer fails on the WordPress constants `HOUR_IN_SECONDS` and `DAY_IN_SECONDS` that the tool cannot read; `.roave-backward-compatibility-check.xml` lists the four exact messages and is not shipped
 - Development only: `antecedent/patchwork` 2.2.6 or later is required (it holds antecedent/patchwork#235), so that a mutation score is not computed from broken test runs
 
 ## 1.8.0
