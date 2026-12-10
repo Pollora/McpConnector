@@ -179,12 +179,14 @@ jobs:
     if: always()
     steps:
       - name: Fail if any job failed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
         run: |
-          if echo '${{ toJSON(needs) }}' | grep -q '"result": *"failure"'; then
+          if echo "$NEEDS" | grep -q '"result": *"failure"'; then
             echo 'One or more CI jobs failed.'
             exit 1
           fi
-          if echo '${{ toJSON(needs) }}' | grep -q '"result": *"cancelled"'; then
+          if echo "$NEEDS" | grep -q '"result": *"cancelled"'; then
             echo 'One or more CI jobs were cancelled.'
             exit 1
           fi
