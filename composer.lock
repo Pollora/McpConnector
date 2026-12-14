@@ -8,29 +8,29 @@
     "packages": [
         {
             "name": "pollora/abilities",
-            "version": "v1.0.3",
+            "version": "v1.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Pollora/abilities.git",
-                "reference": "83c22c79266d3330b2efa52b3b545b3dd32932d4"
+                "reference": "5703c605a27562c4bf401a21b9f7522734d96afa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Pollora/abilities/zipball/83c22c79266d3330b2efa52b3b545b3dd32932d4",
-                "reference": "83c22c79266d3330b2efa52b3b545b3dd32932d4",
+                "url": "https://api.github.com/repos/Pollora/abilities/zipball/5703c605a27562c4bf401a21b9f7522734d96afa",
+                "reference": "5703c605a27562c4bf401a21b9f7522734d96afa",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.3"
             },
             "require-dev": {
-                "antecedent/patchwork": "^2.2",
+                "antecedent/patchwork": "^2.2.6",
                 "brain/monkey": "^2.6",
                 "laravel/pint": "^1.22",
                 "mockery/mockery": "^1.6",
                 "pestphp/pest": "^3.8",
                 "phpstan/phpstan": "^2.1",
-                "pollora/harness": "^0.1.35"
+                "pollora/harness": "^0.1.48"
             },
             "type": "library",
             "autoload": {
@@ -58,9 +58,9 @@
             ],
             "support": {
                 "issues": "https://github.com/Pollora/abilities/issues",
-                "source": "https://github.com/Pollora/abilities/tree/v1.0.3"
+                "source": "https://github.com/Pollora/abilities/tree/v1.0.4"
             },
-            "time": "2026-11-23T16:28:22+00:00"
+            "time": "2026-12-10T09:51:30+00:00"
         }
     ],
     "packages-dev": [
@@ -2970,8 +2970,7 @@
                 "issues": "https://github.com/Pollora/harness/issues",
                 "source": "https://github.com/Pollora/harness/tree/v0.1.53"
             },
-            "time": "2026-12-10T18:39:01+00:00",
-            "published-time": "2026-12-10T18:39:17+00:00"
+            "time": "2026-12-10T18:39:01+00:00"
         },
         {
             "name": "psr/container",
@@ -5500,5 +5499,5 @@
     "platform-overrides": {
         "php": "8.3.0"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
