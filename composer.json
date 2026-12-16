@@ -25,7 +25,7 @@
     ],
     "require": {
         "php": ">=8.3",
-        "pollora/abilities": "^1.0"
+        "pollora/abilities": "^1.1"
     },
     "require-dev": {
         "antecedent/patchwork": "^2.2.6",

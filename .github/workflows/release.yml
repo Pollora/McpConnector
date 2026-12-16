@@ -85,29 +85,31 @@ jobs:
             --optimize-autoloader --classmap-authoritative
 
           # composer.lock is export-ignored, so the install above writes a fresh
-          # one into the build. The plugin has no runtime dependencies, which
-          # makes that file pure noise in an installed plugin directory.
+          # one into the build: noise in an installed plugin directory.
           rm -f composer.lock
 
-      - name: The autoloader must not eagerly load anything
+      - name: The autoloader must eagerly load nothing unexpected
         working-directory: build/mcp-connector
         run: |
           # Learned from the MCP Adapter, whose shipped autoload_files.php loads
           # five phpstan and phpunit files at bootstrap — enough to fatal an
-          # entire site when vendor/ is copied without the dev tree. This plugin
-          # has no runtime dependencies, so its own autoload_files.php must be
-          # empty or absent. If that ever stops being true, it is a real
-          # dependency arriving, and it should be a decision rather than a
+          # entire site when vendor/ is copied without the dev tree. One entry is
+          # expected: the version arbitration of pollora/abilities, which only
+          # registers itself. Anything else should be a decision rather than a
           # surprise found in production.
           files='vendor/composer/autoload_files.php'
 
-          if [[ -f "$files" ]] && grep -qE "^\s*'[0-9a-f]{32}' =>" "$files"; then
-            echo "::error::${files} declares files to load at bootstrap"
-            grep -E "^\s*'[0-9a-f]{32}' =>" "$files"
-            exit 1
+          expected="/pollora/abilities/bootstrap.php',"
+          if [[ -f "$files" ]]; then
+            unexpected=$(grep -E "^\s*'[0-9a-f]{32}' =>" "$files" | grep -vF "$expected" || true)
+            if [[ -n "$unexpected" ]]; then
+              echo "::error::${files} declares unexpected files to load at bootstrap"
+              echo "$unexpected"
+              exit 1
+            fi
           fi
 
-          echo 'The autoloader loads nothing eagerly.'
+          echo 'The autoloader loads nothing unexpected eagerly.'
 
       - name: Refuse to ship a development file
         run: |
@@ -123,7 +125,7 @@ jobs:
           # assets/ and languages/ are not decoration: without the stylesheet the
           # settings screen renders unstyled, and without the catalogues it
           # renders in English on a site that has translations.
-          for required in mcp-connector.php uninstall.php readme.txt README.md LICENSE CHANGELOG.md src assets/admin.css assets/admin.js languages/amphibee-mcp-connector.pot vendor/autoload.php; do
+          for required in vendor/pollora/abilities/bootstrap.php mcp-connector.php uninstall.php readme.txt README.md LICENSE CHANGELOG.md src assets/admin.css assets/admin.js languages/amphibee-mcp-connector.pot vendor/autoload.php; do
             if [[ ! -e "$required" ]]; then
               echo "::error::${required} is missing from the build"
               failed=1

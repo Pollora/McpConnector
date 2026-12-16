@@ -4,7 +4,7 @@ Tags: mcp, model-context-protocol, ai, oauth, abilities-api
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -243,6 +243,10 @@ The Abilities API, which the tools are registered through, arrived in core in
 
 == Changelog ==
 
+= 1.8.1 =
+
+* Fix: several plugins bundling different versions of pollora/abilities no longer depend on load order; the newest copy serves all of them.
+
 = 1.8.0 =
 
 * Security: open client registration is bounded. Self-registered clients are capped at 100, the endpoint answers 429 past 20 attempts per hour per address and 503 when it cannot register, and a daily sweep removes self-registered clients that never connected within 7 days. Existing clients are kept.
@@ -311,6 +315,9 @@ First public release.
 * German, Spanish, French, Italian, Dutch and Brazilian Portuguese translations of every user-facing string.
 
 == Upgrade Notice ==
+
+= 1.8.1 =
+Compatibility with other plugins that bundle pollora/abilities. Nothing to do after updating.
 
 = 1.8.0 =
 Security fix. Registration is rate limited and capped at 100. Existing clients are kept and count towards the cap: if registration answers 503, remove unused applications.
