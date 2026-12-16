@@ -67,6 +67,9 @@ final class Plugin
 
         $settings = Settings::current();
 
+        // Before anything reads the addressable post types, the admin screens included.
+        AbilityRegistry::bridge();
+
         if (Environment::hasAbilitiesApi()) {
             (new ExternalScopeGate($settings))->register();
             (new AbilityRegistry($settings))->register();

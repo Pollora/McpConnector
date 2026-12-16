@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Pollora\McpConnector\Admin;
 
+use Pollora\ContentAbilities\Adapter\Out\WordPress\PostTypes;
 use Pollora\McpConnector\OAuth\Client;
 use Pollora\McpConnector\Server\ServerRegistry;
 use Pollora\McpConnector\Settings;
-use Pollora\McpConnector\Support\PostTypes;
 
 defined('ABSPATH') || exit;
 

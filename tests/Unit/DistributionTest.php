@@ -197,11 +197,11 @@ describe('composer metadata', function (): void {
     });
 
     it('keeps every quality tool in require-dev, never in require', function (): void {
-        // The shipped vendor/ is the autoloader plus pollora/abilities, which
-        // owns the Abilities API primitives this plugin used to carry itself.
-        // Anything else appearing here means the zip grew a package tree, and
+        // The shipped vendor/ is the autoloader, pollora/abilities, which owns
+        // the Abilities API primitives, and pollora/content-abilities, which
+        // declares the abilities. Anything else appearing here means the zip grew a package tree, and
         // wordpress.org reviewers read that diff.
-        expect(array_keys($this->composer['require']))->toBe(['php', 'pollora/abilities']);
+        expect(array_keys($this->composer['require']))->toBe(['php', 'pollora/abilities', 'pollora/content-abilities']);
     });
 
     it('resolves every dependency from Packagist, naming no repository of its own', function (): void {

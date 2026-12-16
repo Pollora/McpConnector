@@ -501,7 +501,6 @@ src/
 ├── Server/ServerRegistry.php   Declares the MCP server
 ├── OAuth/                      Provider: repositories, PKCE, controllers, consent
 ├── Http/HttpResponse.php       Non-REST responses
-├── Formatting/                 Shared record shapes
 ├── Support/                    Environment probes, error factory
 └── Admin/
     ├── SettingsPage.php        Both screens, form handling, the six panels

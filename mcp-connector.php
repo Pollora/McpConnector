@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AmphiBee MCP Connector
  * Description: Exposes WordPress content management as Model Context Protocol tools, with a built-in OAuth 2.1 provider so remote clients such as Claude can connect to the site.
- * Version: 1.8.1
+ * Version: 2.0.0
  * Author: AmphiBee
  * Author URI: https://amphibee.fr
  * Requires PHP: 8.3
@@ -48,7 +48,7 @@ defined('ABSPATH') || exit;
  *
  * @var string
  */
-const VERSION = '1.8.1';
+const VERSION = '2.0.0';
 
 /**
  * Absolute path to the plugin's main file.
@@ -77,6 +77,11 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
 // runs the package's own `files` entry for one copy only, hence the explicit require.
 if (is_readable(__DIR__ . '/vendor/pollora/abilities/bootstrap.php')) {
     require_once __DIR__ . '/vendor/pollora/abilities/bootstrap.php';
+}
+
+// The content abilities themselves, arbitrated the same way. After the line above: their copy builds on it.
+if (is_readable(__DIR__ . '/vendor/pollora/content-abilities/bootstrap.php')) {
+    require_once __DIR__ . '/vendor/pollora/content-abilities/bootstrap.php';
 }
 
 // Neither source produced the classes — a zip built without its dependencies,

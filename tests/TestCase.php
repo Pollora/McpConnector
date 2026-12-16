@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace Pollora\McpConnector\Tests;
 
 use Brain\Monkey;
+use Brain\Monkey\Filters;
 use Brain\Monkey\Functions;
 use PHPUnit\Framework\TestCase as BaseTestCase;
+use Pollora\ContentAbilities\Adapter\Out\WordPress\PostTypes;
+use Pollora\McpConnector\Abilities\AbilityRegistry;
 
 /**
  * Base case for the unit suite: Brain Monkey up, plus the handful of WordPress
@@ -47,6 +50,8 @@ abstract class TestCase extends BaseTestCase
         $this->stubOptions();
         $GLOBALS['wpdb'] = new \wpdb();
         $this->stubTransients();
+        // Brain Monkey records add_filter() without running it: stand in for the bridge the plugin attaches.
+        Filters\expectApplied(PostTypes::FILTER)->zeroOrMoreTimes()->andReturnUsing(AbilityRegistry::addressablePostTypes(...));
         $this->stubSiteInfo();
         // Probed for, never required: declared here, empty, so that the answer does not depend on
         // whether an earlier test happened to define it.
