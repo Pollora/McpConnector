@@ -7,6 +7,14 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## 1.8.1
+
+Released 2026-12-16.
+
+### Fixed
+
+- The bundled `pollora/abilities` now takes part in version arbitration (requires 1.1.0): when several plugins carry their own copy, the newest one serves all of them, whatever the load order.
+
 ### Changed
 
 - Development only: the QA-05 job (API compatibility check) no longer fails on the WordPress constants `HOUR_IN_SECONDS` and `DAY_IN_SECONDS` that the tool cannot read; `.roave-backward-compatibility-check.xml` lists the four exact messages and is not shipped

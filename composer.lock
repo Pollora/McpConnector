@@ -4,36 +4,39 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6731531172a0d1edf5166b77cee69e44",
+    "content-hash": "75345cbaf86e2883b91207c8d16a6ce1",
     "packages": [
         {
             "name": "pollora/abilities",
-            "version": "v1.0.3",
+            "version": "v1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Pollora/abilities.git",
-                "reference": "83c22c79266d3330b2efa52b3b545b3dd32932d4"
+                "reference": "fa209490c51722aa4b54c334f99fb3a8a0f64ebc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Pollora/abilities/zipball/83c22c79266d3330b2efa52b3b545b3dd32932d4",
-                "reference": "83c22c79266d3330b2efa52b3b545b3dd32932d4",
+                "url": "https://api.github.com/repos/Pollora/abilities/zipball/fa209490c51722aa4b54c334f99fb3a8a0f64ebc",
+                "reference": "fa209490c51722aa4b54c334f99fb3a8a0f64ebc",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.3"
             },
             "require-dev": {
-                "antecedent/patchwork": "^2.2",
+                "antecedent/patchwork": "^2.2.6",
                 "brain/monkey": "^2.6",
                 "laravel/pint": "^1.22",
                 "mockery/mockery": "^1.6",
                 "pestphp/pest": "^3.8",
                 "phpstan/phpstan": "^2.1",
-                "pollora/harness": "^0.1.35"
+                "pollora/harness": "^0.1.53"
             },
             "type": "library",
             "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ],
                 "psr-4": {
                     "Pollora\\Abilities\\": "src/"
                 }
@@ -58,9 +61,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Pollora/abilities/issues",
-                "source": "https://github.com/Pollora/abilities/tree/v1.0.3"
+                "source": "https://github.com/Pollora/abilities/tree/v1.1.0"
             },
-            "time": "2026-11-23T16:28:22+00:00"
+            "time": "2026-12-16T15:26:08+00:00",
+            "published-time": "2026-12-16T15:28:53+00:00"
         }
     ],
     "packages-dev": [
