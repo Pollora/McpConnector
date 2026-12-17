@@ -152,7 +152,7 @@ describe('what an action stores and redirects to', function (): void {
         ];
 
         settingsdetailsRun();
-        $stored = $this->optionValues[Pollora\McpConnector\OAuth\ClientRepository::OPTION]['client-uuid'];
+        $stored = $this->optionValues[\Pollora\McpConnector\OAuth\Provider::names()->clientsOption]['client-uuid'];
 
         expect($ttl)->toBe(300)
             ->and($stored['redirect_uris'])->toBe(['https://a.test/cb', 'https://b.test/cb']);

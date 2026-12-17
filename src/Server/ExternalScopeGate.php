@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Pollora\McpConnector\Server;
 
-use Pollora\McpConnector\OAuth\Scope;
 use Pollora\McpConnector\Settings;
 use Pollora\McpConnector\Support\Failure;
+use Pollora\OAuthServer\Scope;
 
 defined('ABSPATH') || exit;
 

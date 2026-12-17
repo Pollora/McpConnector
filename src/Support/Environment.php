@@ -107,7 +107,7 @@ final class Environment
 
         $statuses = [];
 
-        foreach ([OAuth\Endpoints::protectedResourceMetadata(), OAuth\Endpoints::serverMetadata()] as $url) {
+        foreach ([OAuth\Provider::server()->endpoints()->protectedResourceMetadata(), OAuth\Provider::server()->endpoints()->serverMetadata()] as $url) {
             $response = wp_remote_get($url, [
                 'timeout' => 5,
                 'redirection' => 0,

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Pollora\McpConnector\Admin;
 
-use Pollora\McpConnector\OAuth\Endpoints;
+use Pollora\McpConnector\OAuth\Provider;
 use Pollora\McpConnector\Settings;
 
 defined('ABSPATH') || exit;
@@ -147,12 +147,12 @@ final class Parts
     public static function endpoints(): void
     {
         $rows = [
-            __('Protected resource metadata', 'amphibee-mcp-connector') => Endpoints::protectedResourceMetadata(),
-            __('Authorization server metadata', 'amphibee-mcp-connector') => Endpoints::serverMetadata(),
-            __('Authorization endpoint', 'amphibee-mcp-connector') => Endpoints::authorize(),
-            __('Token endpoint', 'amphibee-mcp-connector') => Endpoints::token(),
-            __('Registration endpoint', 'amphibee-mcp-connector') => Endpoints::register(),
-            __('Revocation endpoint', 'amphibee-mcp-connector') => Endpoints::revoke(),
+            __('Protected resource metadata', 'amphibee-mcp-connector') => Provider::server()->endpoints()->protectedResourceMetadata(),
+            __('Authorization server metadata', 'amphibee-mcp-connector') => Provider::server()->endpoints()->serverMetadata(),
+            __('Authorization endpoint', 'amphibee-mcp-connector') => Provider::server()->endpoints()->authorize(),
+            __('Token endpoint', 'amphibee-mcp-connector') => Provider::server()->endpoints()->token(),
+            __('Registration endpoint', 'amphibee-mcp-connector') => Provider::server()->endpoints()->register(),
+            __('Revocation endpoint', 'amphibee-mcp-connector') => Provider::server()->endpoints()->revoke(),
         ];
 
         echo '<dl class="mcpc-endpoints">';

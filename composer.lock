@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f824ad002d56c3545181575bff461964",
+    "content-hash": "2f498f319f82c26a25b298620658f741",
     "packages": [
         {
             "name": "pollora/abilities",
@@ -128,6 +128,68 @@
             },
             "time": "2026-12-16T17:21:29+00:00",
             "published-time": "2026-12-17T10:23:15+00:00"
+        },
+        {
+            "name": "pollora/oauth-server",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Pollora/oauth-server.git",
+                "reference": "32fdcbf35c8de57d62ab70d33bf3a54028c82f1c"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Pollora/oauth-server/zipball/32fdcbf35c8de57d62ab70d33bf3a54028c82f1c",
+                "reference": "32fdcbf35c8de57d62ab70d33bf3a54028c82f1c",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.3"
+            },
+            "require-dev": {
+                "antecedent/patchwork": "^2.2.6",
+                "brain/monkey": "^2.6",
+                "laravel/pint": "^1.22",
+                "mockery/mockery": "^1.6",
+                "pestphp/pest": "^3.8",
+                "phpstan/phpstan": "^2.1",
+                "pollora/harness": "^0.1.53",
+                "szepeviktor/phpstan-wordpress": "^2.0"
+            },
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ],
+                "psr-4": {
+                    "Pollora\\OAuthServer\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Amphibee",
+                    "email": "contact@amphibee.fr"
+                }
+            ],
+            "description": "An OAuth 2.1 authorization server for WordPress: dynamic client registration, authorization code with PKCE, refresh token rotation, bearer authentication",
+            "keywords": [
+                "authorization-server",
+                "mcp",
+                "oauth",
+                "oauth2",
+                "pkce",
+                "wordpress"
+            ],
+            "support": {
+                "issues": "https://github.com/Pollora/oauth-server/issues",
+                "source": "https://github.com/Pollora/oauth-server/tree/v0.1.0"
+            },
+            "time": "2026-12-17T16:06:26+00:00",
+            "published-time": "2026-12-17T16:24:52+00:00"
         }
     ],
     "packages-dev": [

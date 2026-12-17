@@ -6,8 +6,8 @@ use Brain\Monkey\Functions;
 use Pollora\McpConnector\Admin\Diagnostics;
 use Pollora\McpConnector\Admin\SettingsPage;
 use Pollora\McpConnector\Admin\Wizard;
-use Pollora\McpConnector\OAuth\Client;
 use Pollora\McpConnector\Settings;
+use Pollora\OAuthServer\Client;
 
 require_once __DIR__ . '/../../Fixtures/adminsmall-stubs.php';
 

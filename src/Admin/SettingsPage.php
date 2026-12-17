@@ -6,13 +6,12 @@ namespace Pollora\McpConnector\Admin;
 
 use Pollora\ContentAbilities\Adapter\Out\WordPress\PostTypes;
 use Pollora\McpConnector\Abilities\AbilityRegistry;
-use Pollora\McpConnector\OAuth\Client;
-use Pollora\McpConnector\OAuth\ClientRepository;
-use Pollora\McpConnector\OAuth\TokenRepository;
+use Pollora\McpConnector\OAuth\Provider;
 use Pollora\McpConnector\Server\ExternalAbilities;
 use Pollora\McpConnector\Server\ExternalAbility;
 use Pollora\McpConnector\Server\ServerRegistry;
 use Pollora\McpConnector\Settings;
+use Pollora\OAuthServer\Client;
 
 use const Pollora\McpConnector\VERSION;
 
@@ -207,8 +206,8 @@ final class SettingsPage
     {
         (new Wizard(
             Settings::current(),
-            (new ClientRepository())->all(),
-            (new TokenRepository())->liveAccessTokenSummaries(),
+            Provider::server()->clients()->all(),
+            Provider::server()->tokens()->liveAccessTokenSummaries(),
         ))->render();
     }
 
@@ -339,7 +338,7 @@ final class SettingsPage
 
         // phpcs:enable WordPress.Security.NonceVerification.Recommended
 
-        foreach ((new TokenRepository())->liveAccessTokenSummaries() as $summary) {
+        foreach (Provider::server()->tokens()->liveAccessTokenSummaries() as $summary) {
             if ($summary['count'] > 0) {
                 return;
             }
@@ -457,7 +456,7 @@ final class SettingsPage
             $this->redirect(['error' => 'redirect_uris']);
         }
 
-        $created = (new ClientRepository())->create(
+        $created = Provider::server()->clients()->create(
             name: $name !== '' ? $name : __('Manually created client', 'amphibee-mcp-connector'),
             redirectUris: $uris,
         );
@@ -478,7 +477,7 @@ final class SettingsPage
      */
     private function deleteClient(string $clientId): void
     {
-        (new ClientRepository())->delete($clientId);
+        Provider::server()->clients()->delete($clientId);
 
         $this->redirect(['deleted' => '1']);
     }
@@ -682,8 +681,8 @@ final class SettingsPage
         // Read fresh rather than using the injected instance: this runs in the
         // same request as a save, and the injected copy predates it.
         $settings = Settings::current();
-        $clients = (new ClientRepository())->all();
-        $tokens = (new TokenRepository())->liveAccessTokenSummaries();
+        $clients = Provider::server()->clients()->all();
+        $tokens = Provider::server()->tokens()->liveAccessTokenSummaries();
         $active = self::activePanel();
 
         printf('<div class="wrap mcpc" data-active-panel="%s">', esc_attr($active));

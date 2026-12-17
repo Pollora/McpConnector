@@ -3,9 +3,7 @@
 declare(strict_types=1);
 
 use Pollora\McpConnector\Admin\SettingsPage;
-use Pollora\McpConnector\OAuth\ClientRepository;
-use Pollora\McpConnector\OAuth\ExpiredGrantCollector;
-use Pollora\McpConnector\OAuth\TokenRepository;
+use Pollora\McpConnector\OAuth\Provider;
 use Pollora\McpConnector\Settings;
 
 /**
@@ -130,14 +128,14 @@ describe('uninstall', function () use ($root): void {
             ->toContain("delete_option('{$option}')");
     })->with([
         Settings::OPTION,
-        ClientRepository::OPTION,
-        TokenRepository::ACCESS_OPTION,
-        TokenRepository::REFRESH_OPTION,
+        Provider::names()->clientsOption,
+        Provider::names()->accessTokensOption,
+        Provider::names()->refreshTokensOption,
     ]);
 
     it('clears the scheduled sweep as well as deactivation does', function () use ($root): void {
         expect((string) file_get_contents($root . '/uninstall.php'))
-            ->toContain("wp_clear_scheduled_hook('" . ExpiredGrantCollector::CRON_HOOK . "')");
+            ->toContain("wp_clear_scheduled_hook('" . Provider::names()->cronHook . "')");
     });
 
     it('deletes the one-shot secret transients, whose keys only the client list holds', function () use ($root): void {
@@ -163,7 +161,7 @@ describe('uninstall', function () use ($root): void {
         $source = (string) file_get_contents($root . '/uninstall.php');
 
         $readsClients = strpos($source, 'mcp_connector_uninstall_delete_secret_transients();');
-        $deletesOption = strpos($source, "delete_option('" . ClientRepository::OPTION . "')");
+        $deletesOption = strpos($source, "delete_option('" . Provider::names()->clientsOption . "')");
 
         expect($readsClients)->not->toBeFalse()
             ->and($deletesOption)->not->toBeFalse()
@@ -198,10 +196,10 @@ describe('composer metadata', function (): void {
 
     it('keeps every quality tool in require-dev, never in require', function (): void {
         // The shipped vendor/ is the autoloader, pollora/abilities, which owns
-        // the Abilities API primitives, and pollora/content-abilities, which
-        // declares the abilities. Anything else appearing here means the zip grew a package tree, and
+        // the Abilities API primitives, pollora/content-abilities, which
+        // declares the abilities, and pollora/oauth-server. Anything else appearing here means the zip grew a package tree, and
         // wordpress.org reviewers read that diff.
-        expect(array_keys($this->composer['require']))->toBe(['php', 'pollora/abilities', 'pollora/content-abilities']);
+        expect(array_keys($this->composer['require']))->toBe(['php', 'pollora/abilities', 'pollora/content-abilities', 'pollora/oauth-server']);
     });
 
     it('resolves every dependency from Packagist, naming no repository of its own', function (): void {

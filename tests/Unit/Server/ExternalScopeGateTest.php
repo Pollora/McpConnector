@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Pollora\McpConnector\OAuth\Scope;
 use Pollora\McpConnector\Server\ExternalScopeGate;
 use Pollora\McpConnector\Settings;
+use Pollora\OAuthServer\Scope;
 
 beforeEach(function (): void {
     Scope::setCurrent(null);

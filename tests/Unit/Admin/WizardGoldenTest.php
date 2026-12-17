@@ -5,8 +5,8 @@ declare(strict_types=1);
 use Brain\Monkey\Functions;
 use Pollora\McpConnector\Admin\SettingsPage;
 use Pollora\McpConnector\Admin\Wizard;
-use Pollora\McpConnector\OAuth\Client;
 use Pollora\McpConnector\Settings;
+use Pollora\OAuthServer\Client;
 
 require_once __DIR__ . '/../../Fixtures/adminsmall-stubs.php';
 require_once __DIR__ . '/../../Fixtures/mcp-adapter.php';

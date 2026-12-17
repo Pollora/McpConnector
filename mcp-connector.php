@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AmphiBee MCP Connector
  * Description: Exposes WordPress content management as Model Context Protocol tools, with a built-in OAuth 2.1 provider so remote clients such as Claude can connect to the site.
- * Version: 2.0.0
+ * Version: 3.0.0
  * Author: AmphiBee
  * Author URI: https://amphibee.fr
  * Requires PHP: 8.3
@@ -48,7 +48,7 @@ defined('ABSPATH') || exit;
  *
  * @var string
  */
-const VERSION = '2.0.0';
+const VERSION = '3.0.0';
 
 /**
  * Absolute path to the plugin's main file.
@@ -82,6 +82,11 @@ if (is_readable(__DIR__ . '/vendor/pollora/abilities/bootstrap.php')) {
 // The content abilities themselves, arbitrated the same way. After the line above: their copy builds on it.
 if (is_readable(__DIR__ . '/vendor/pollora/content-abilities/bootstrap.php')) {
     require_once __DIR__ . '/vendor/pollora/content-abilities/bootstrap.php';
+}
+
+// The OAuth server, arbitrated the same way. It does not depend on the two above.
+if (is_readable(__DIR__ . '/vendor/pollora/oauth-server/bootstrap.php')) {
+    require_once __DIR__ . '/vendor/pollora/oauth-server/bootstrap.php';
 }
 
 // Neither source produced the classes — a zip built without its dependencies,
@@ -152,5 +157,5 @@ register_activation_hook(__FILE__, static function (): void {
  * Uninstalling is where data removal belongs.
  */
 register_deactivation_hook(__FILE__, static function (): void {
-    wp_clear_scheduled_hook(OAuth\ExpiredGrantCollector::CRON_HOOK);
+    wp_clear_scheduled_hook(OAuth\Provider::names()->cronHook);
 });
