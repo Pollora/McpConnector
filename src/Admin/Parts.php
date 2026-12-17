@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Pollora\McpConnector\Admin;
 
-use Pollora\McpConnector\Settings;
 use Pollora\McpConnector\OAuth\Provider;
+use Pollora\McpConnector\Settings;
 
 defined('ABSPATH') || exit;
 

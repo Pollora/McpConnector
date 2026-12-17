@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace Pollora\McpConnector\Admin;
 
 use Pollora\ContentAbilities\Adapter\Out\WordPress\PostTypes;
-use Pollora\McpConnector\OAuth\Provider;
 use Pollora\McpConnector\Abilities\AbilityRegistry;
-use Pollora\OAuthServer\Client;
+use Pollora\McpConnector\OAuth\Provider;
 use Pollora\McpConnector\Server\ExternalAbilities;
 use Pollora\McpConnector\Server\ExternalAbility;
 use Pollora\McpConnector\Server\ServerRegistry;
 use Pollora\McpConnector\Settings;
+use Pollora\OAuthServer\Client;
 
 use const Pollora\McpConnector\VERSION;
 

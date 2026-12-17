@@ -10,9 +10,9 @@ use Pollora\ContentAbilities\Adapter\Out\WordPress\Group\SiteGroup;
 use Pollora\ContentAbilities\Adapter\Out\WordPress\PostTypes;
 use Pollora\ContentAbilities\ContentAbilities;
 use Pollora\ContentAbilities\Domain\Contracts\AbilityGroup;
-use Pollora\OAuthServer\Scope;
 use Pollora\McpConnector\Settings;
 use Pollora\McpConnector\Support\Failure;
+use Pollora\OAuthServer\Scope;
 
 defined('ABSPATH') || exit;
 

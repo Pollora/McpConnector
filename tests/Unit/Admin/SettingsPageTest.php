@@ -5,8 +5,8 @@ declare(strict_types=1);
 use Brain\Monkey\Functions;
 use Pollora\McpConnector\Admin\SettingsPage;
 use Pollora\McpConnector\Admin\Wizard;
-use Pollora\OAuthServer\Client;
 use Pollora\McpConnector\Settings;
+use Pollora\OAuthServer\Client;
 
 /**
  * Thrown by the mocked wp_safe_redirect(), so that the `exit` that follows it in
