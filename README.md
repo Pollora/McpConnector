@@ -107,7 +107,7 @@ Which leaves the consuming project declaring both halves:
 {
     "require": {
         "composer/installers": "^2.0",
-        "pollora/mcp-connector": "^1.2"
+        "pollora/mcp-connector": "^3.0"
     }
 }
 ```
