@@ -93,13 +93,13 @@ jobs:
         run: |
           # Learned from the MCP Adapter, whose shipped autoload_files.php loads
           # five phpstan and phpunit files at bootstrap — enough to fatal an
-          # entire site when vendor/ is copied without the dev tree. Two entries are
-          # expected: the version arbitration of pollora/abilities and of
-          # pollora/content-abilities, which only register themselves. Anything
+          # entire site when vendor/ is copied without the dev tree. Three entries are
+          # expected: the version arbitration of pollora/abilities, of
+          # pollora/content-abilities and of pollora/oauth-server, which only register themselves. Anything
           # else should be a decision rather than a surprise found in production.
           files='vendor/composer/autoload_files.php'
 
-          expected="/pollora/(abilities|content-abilities)/bootstrap.php',"
+          expected="/pollora/(abilities|content-abilities|oauth-server)/bootstrap.php',"
           if [[ -f "$files" ]]; then
             unexpected=$(grep -E "^\s*'[0-9a-f]{32}' =>" "$files" | grep -vE "$expected" || true)
             if [[ -n "$unexpected" ]]; then
@@ -125,7 +125,7 @@ jobs:
           # assets/ and languages/ are not decoration: without the stylesheet the
           # settings screen renders unstyled, and without the catalogues it
           # renders in English on a site that has translations.
-          for required in vendor/pollora/abilities/bootstrap.php vendor/pollora/content-abilities/bootstrap.php vendor/pollora/content-abilities/languages mcp-connector.php uninstall.php readme.txt README.md LICENSE CHANGELOG.md src assets/admin.css assets/admin.js languages/amphibee-mcp-connector.pot vendor/autoload.php; do
+          for required in vendor/pollora/abilities/bootstrap.php vendor/pollora/content-abilities/bootstrap.php vendor/pollora/content-abilities/languages vendor/pollora/oauth-server/bootstrap.php vendor/pollora/oauth-server/languages mcp-connector.php uninstall.php readme.txt README.md LICENSE CHANGELOG.md src assets/admin.css assets/admin.js languages/amphibee-mcp-connector.pot vendor/autoload.php; do
             if [[ ! -e "$required" ]]; then
               echo "::error::${required} is missing from the build"
               failed=1

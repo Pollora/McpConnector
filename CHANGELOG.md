@@ -7,6 +7,16 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## 3.0.0
+
+The OAuth 2.1 server now lives in [`pollora/oauth-server`](https://github.com/Pollora/oauth-server), so a project can run it without this plugin. What a site stores and exposes is unchanged: the clients, access and refresh tokens, the cron hook, the REST namespace `mcp-connector/v1`, the discovery documents and the `mcp_connector_max_registered_clients` and `mcp_connector_registration_rate_limit` filters keep their names, so a site that upgrades stays connected.
+
+### Changed
+
+- **BREAKING**: the classes of `Pollora\McpConnector\OAuth` (`Client`, `ClientRepository`, `TokenRepository`, `Endpoints`, `Scope`, `Pkce`, `OAuthServer`, the controllers and the rest) moved to `Pollora\OAuthServer`, and `Pollora\McpConnector\Http\HttpResponse` and `Support\OptionLock` with them. The plugin sets the server up in `Pollora\McpConnector\OAuth\Provider`.
+- A client registered without a name is now called "Unnamed client" instead of "Unnamed MCP client".
+- A bearer token used on a route it may not reach now gets "An access token issued by this site only works with the endpoint it was issued for." (the status, 403, and the code are unchanged).
+
 ## 2.0.0
 
 The abilities now live in [`pollora/content-abilities`](https://github.com/Pollora/content-abilities), so a project can publish them without this plugin. Ability names, category slugs, input schemas, settings, the OAuth server and the four `mcp_connector_*` filters are unchanged, and third-party groups keep implementing `Pollora\McpConnector\Abilities\AbilityGroup`.

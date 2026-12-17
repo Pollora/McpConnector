@@ -4,7 +4,7 @@ Tags: mcp, model-context-protocol, ai, oauth, abilities-api
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 2.0.0
+Stable tag: 3.0.0
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -243,6 +243,11 @@ The Abilities API, which the tools are registered through, arrived in core in
 
 == Changelog ==
 
+= 3.0.0 =
+
+* The OAuth 2.1 server now comes from the pollora/oauth-server library. Clients, tokens, endpoints, filters and the daily clean-up are unchanged: a site that upgrades stays connected.
+* Changed: the classes of the server moved out of Pollora\McpConnector\OAuth, and the "Unnamed MCP client" default name is now "Unnamed client".
+
 = 2.0.0 =
 
 * The abilities now come from the pollora/content-abilities library. Ability names, inputs, settings and filters are unchanged.
@@ -320,6 +325,9 @@ First public release.
 * German, Spanish, French, Italian, Dutch and Brazilian Portuguese translations of every user-facing string.
 
 == Upgrade Notice ==
+
+= 3.0.0 =
+Nothing to do after updating: connected clients stay connected. Code that used the classes under Pollora\McpConnector\OAuth must use Pollora\OAuthServer.
 
 = 2.0.0 =
 Abilities, settings and filters are unchanged. Code that reads ability error codes must expect content_abilities_ prefixes.

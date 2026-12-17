@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Pollora\McpConnector\Server;
 
-use Pollora\McpConnector\OAuth\Scope;
+use Pollora\OAuthServer\Scope;
 use Pollora\McpConnector\Settings;
 use Pollora\McpConnector\Support\Failure;
 

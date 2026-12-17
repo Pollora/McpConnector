@@ -5,9 +5,7 @@ declare(strict_types=1);
 use Brain\Monkey\Functions;
 use Pollora\McpConnector\Admin\SettingsPage;
 use Pollora\McpConnector\Admin\Wizard;
-use Pollora\McpConnector\OAuth\Client;
-use Pollora\McpConnector\OAuth\ClientRepository;
-use Pollora\McpConnector\OAuth\TokenRepository;
+use Pollora\OAuthServer\Client;
 use Pollora\McpConnector\Settings;
 
 /**
@@ -146,14 +144,14 @@ describe('the guard in front of every action', function (): void {
     });
 
     it('leaves the stored clients alone when the delete nonce is rejected', function (): void {
-        $this->setOption(ClientRepository::OPTION, ['abc' => adminsettingsClient('abc')]);
+        $this->setOption(\Pollora\McpConnector\OAuth\Provider::names()->clientsOption, ['abc' => adminsettingsClient('abc')]);
         Functions\when('check_admin_referer')->alias(static function (): never {
             throw new RuntimeException('nonce rejected');
         });
         $_GET = ['mcp_connector_delete_client' => 'abc'];
 
         expect(static fn () => (new SettingsPage())->handleActions())->toThrow(RuntimeException::class)
-            ->and($this->optionValues[ClientRepository::OPTION])->toHaveKey('abc');
+            ->and($this->optionValues[\Pollora\McpConnector\OAuth\Provider::names()->clientsOption])->toHaveKey('abc');
     });
 
     it('ignores a request that carries no action at all', function (): void {
@@ -334,7 +332,7 @@ describe('creating a client by hand', function (): void {
         ];
 
         $url = adminsettingsRun();
-        $stored = $this->optionValues[ClientRepository::OPTION];
+        $stored = $this->optionValues[\Pollora\McpConnector\OAuth\Provider::names()->clientsOption];
 
         expect($this->nonces)->toBe(['mcp_connector_create_client'])
             ->and($stored)->toHaveKey('client-uuid')
@@ -348,7 +346,7 @@ describe('creating a client by hand', function (): void {
         $_POST = ['mcp_connector_create_client' => '1', 'client_name' => 'App', 'redirect_uris' => " \n \n"];
 
         expect(adminsettingsRun())->toContain('error=redirect_uris')
-            ->and($this->optionValues)->not->toHaveKey(ClientRepository::OPTION)
+            ->and($this->optionValues)->not->toHaveKey(\Pollora\McpConnector\OAuth\Provider::names()->clientsOption)
             ->and($this->transientValues)->toBe([]);
     });
 
@@ -357,17 +355,17 @@ describe('creating a client by hand', function (): void {
 
         adminsettingsRun();
 
-        expect($this->optionValues[ClientRepository::OPTION]['client-uuid']['name'])->toBe('Manually created client');
+        expect($this->optionValues[\Pollora\McpConnector\OAuth\Provider::names()->clientsOption]['client-uuid']['name'])->toBe('Manually created client');
     });
 });
 
 describe('deleting a client', function (): void {
     it('removes the client and its tokens, and says so', function (): void {
-        $this->setOption(ClientRepository::OPTION, [
+        $this->setOption(\Pollora\McpConnector\OAuth\Provider::names()->clientsOption, [
             'abc' => adminsettingsClient('abc'),
             'keep' => adminsettingsClient('keep'),
         ]);
-        $this->setOption(TokenRepository::ACCESS_OPTION, [
+        $this->setOption(\Pollora\McpConnector\OAuth\Provider::names()->accessTokensOption, [
             't1' => ['client_id' => 'abc', 'user_id' => 1, 'expires_at' => time() + 100],
             't2' => ['client_id' => 'keep', 'user_id' => 1, 'expires_at' => time() + 100],
         ]);
@@ -376,8 +374,8 @@ describe('deleting a client', function (): void {
         $url = adminsettingsRun();
 
         expect($this->nonces)->toBe(['mcp_connector_delete_client'])
-            ->and(array_keys($this->optionValues[ClientRepository::OPTION]))->toBe(['keep'])
-            ->and(array_keys($this->optionValues[TokenRepository::ACCESS_OPTION]))->toBe(['t2'])
+            ->and(array_keys($this->optionValues[\Pollora\McpConnector\OAuth\Provider::names()->clientsOption]))->toBe(['keep'])
+            ->and(array_keys($this->optionValues[\Pollora\McpConnector\OAuth\Provider::names()->accessTokensOption]))->toBe(['t2'])
             ->and($url)->toContain('deleted=1');
     });
 
@@ -408,7 +406,7 @@ describe('the first-visit redirect', function (): void {
     });
 
     it('does not once a client holds a live token', function (): void {
-        $this->setOption(TokenRepository::ACCESS_OPTION, [
+        $this->setOption(\Pollora\McpConnector\OAuth\Provider::names()->accessTokensOption, [
             't1' => ['client_id' => 'abc', 'user_id' => 1, 'expires_at' => time() + 100, 'created_at' => time()],
         ]);
         $_GET = ['page' => 'mcp-connector'];
@@ -483,7 +481,7 @@ describe('rendering the screen', function (): void {
             100,
             false,
         ))->toArray();
-        $this->setOption(ClientRepository::OPTION, ['abc' => $client]);
+        $this->setOption(\Pollora\McpConnector\OAuth\Provider::names()->clientsOption, ['abc' => $client]);
 
         $html = adminsettingsRender();
 
@@ -493,7 +491,7 @@ describe('rendering the screen', function (): void {
     });
 
     it('links a client\'s removal through a nonce-bearing URL', function (): void {
-        $this->setOption(ClientRepository::OPTION, ['abc' => adminsettingsClient('abc')]);
+        $this->setOption(\Pollora\McpConnector\OAuth\Provider::names()->clientsOption, ['abc' => adminsettingsClient('abc')]);
 
         expect(adminsettingsRender())
             ->toContain('mcp_connector_delete_client=abc')
@@ -527,7 +525,7 @@ describe('the notices after an action', function (): void {
     ]);
 
     it('shows a new client secret once, escaped, and burns it', function (): void {
-        $this->setOption(ClientRepository::OPTION, ['abc' => adminsettingsClient('abc')]);
+        $this->setOption(\Pollora\McpConnector\OAuth\Provider::names()->clientsOption, ['abc' => adminsettingsClient('abc')]);
         $this->transientValues['mcp_connector_new_secret_abc'] = 's3cret"><script>x()</script>';
         $_GET['created'] = 'abc';
 
@@ -762,7 +760,7 @@ describe('the Tools panel', function (): void {
 describe('rendering the clients and the assistant', function (): void {
     it('badges a self-registered client and dates its last token', function (): void {
         $client = (new Client('abc', '', 'Self', [], 'none', 100, true))->toArray();
-        $this->setOption(ClientRepository::OPTION, ['abc' => $client]);
+        $this->setOption(\Pollora\McpConnector\OAuth\Provider::names()->clientsOption, ['abc' => $client]);
 
         expect(adminsettingsRender())->toContain('self-registered')->toContain('never');
     });

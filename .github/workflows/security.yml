@@ -84,50 +84,29 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: PKCE must stay mandatory and S256-only
+      - name: The OAuth server comes from the library, and nothing re-implements it here
         run: |
-          # `plain` is neither advertised in the server metadata nor accepted at
-          # the token endpoint. A future refactor that reintroduces it would be
-          # spec-compliant and a downgrade.
-          #
-          # Scoped to src/OAuth/ on purpose: the word appears elsewhere as a
-          # rendering hint for the diagnostics fix blocks, where it means a line
-          # of plain text and has nothing to do with PKCE.
-          if grep -rn "'plain'" src/OAuth/; then
-            echo '::error::a plain PKCE method appears in src/OAuth/'
-            exit 1
-          fi
-
-          grep -q "'S256'" src/OAuth/Pkce.php || {
-            echo '::error::src/OAuth/Pkce.php no longer names S256'
+          # The server lives in pollora/oauth-server, where PKCE (S256 only) and the
+          # hashing of secrets, tokens and codes are checked by its own CI. What
+          # remains to guard here is that the plugin still uses that package, and
+          # that a copy of the server did not creep back into src/. A job that
+          # stops finding what it looks at must fail, not pass on nothing.
+          test -f src/OAuth/Provider.php || {
+            echo '::error::src/OAuth/Provider.php is missing: the OAuth server is no longer set up here'
             exit 1
           }
 
-          echo 'PKCE is S256-only.'
+          grep -q '"pollora/oauth-server"' composer.json || {
+            echo '::error::composer.json no longer requires pollora/oauth-server'
+            exit 1
+          }
 
-      - name: Nothing sensitive may be stored in the clear
-        run: |
-          # Client secrets are password hashes; tokens and authorization codes
-          # are SHA-256 digests. A repository that stopped hashing would still
-          # work perfectly, and a database dump would then confer the ability to
-          # act as any connected client.
-          failed=0
+          if grep -rnE "hash\('sha256'|wp_hash_password|'plain'" src/OAuth/; then
+            echo '::error::token, code or PKCE handling appears in src/OAuth/: it belongs to pollora/oauth-server'
+            exit 1
+          fi
 
-          for pair in \
-            'src/OAuth/TokenRepository.php:hash(' \
-            'src/OAuth/AuthorizationCodeRepository.php:hash(' \
-            'src/OAuth/ClientRepository.php:wp_hash_password'
-          do
-            file="${pair%%:*}"
-            needle="${pair#*:}"
-
-            if ! grep -qF "$needle" "$file"; then
-              echo "::error file=${file}::no longer calls ${needle} — is something being stored in the clear?"
-              failed=1
-            fi
-          done
-
-          exit $failed
+          echo 'The OAuth server is the library.'
 
       - name: The never-publish list must still be a constant
         run: |

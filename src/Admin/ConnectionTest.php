@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace Pollora\McpConnector\Admin;
 
-use Pollora\McpConnector\OAuth\ClientRepository;
-use Pollora\McpConnector\OAuth\Endpoints;
-use Pollora\McpConnector\OAuth\Pkce;
+use Pollora\OAuthServer\Pkce;
+use Pollora\McpConnector\OAuth\Provider;
 use Pollora\McpConnector\Server\ServerRegistry;
 use Pollora\McpConnector\Settings;
 use Pollora\McpConnector\Support\Environment;
@@ -282,7 +281,7 @@ final class ConnectionTest
     private function stepRegister(Settings $settings): array
     {
         if (! $settings->dynamicRegistrationOpen) {
-            $created = (new ClientRepository())->create(
+            $created = Provider::server()->clients()->create(
                 name: __('Connection test (temporary)', 'amphibee-mcp-connector'),
                 redirectUris: [self::REDIRECT_URI],
             );
@@ -296,7 +295,7 @@ final class ConnectionTest
             ];
         }
 
-        $response = wp_remote_post(Endpoints::register(), self::requestArguments([
+        $response = wp_remote_post(Provider::server()->endpoints()->register(), self::requestArguments([
             'headers' => ['Content-Type' => 'application/json', 'Accept' => 'application/json'],
             'body' => wp_json_encode([
                 'client_name' => __('Connection test (temporary)', 'amphibee-mcp-connector'),
@@ -355,7 +354,7 @@ final class ConnectionTest
         ];
 
         $response = wp_remote_get(
-            add_query_arg(array_map(rawurlencode(...), $this->params), Endpoints::authorize()),
+            add_query_arg(array_map(rawurlencode(...), $this->params), Provider::server()->endpoints()->authorize()),
             self::requestArguments(['headers' => ['Cookie' => self::sessionCookies()]]),
         );
 
@@ -400,7 +399,7 @@ final class ConnectionTest
      */
     private function stepApprove(): array
     {
-        $response = wp_remote_post(Endpoints::authorize(), self::requestArguments([
+        $response = wp_remote_post(Provider::server()->endpoints()->authorize(), self::requestArguments([
             'headers' => ['Cookie' => self::sessionCookies()],
             'body' => $this->params + ['mcpc_decision' => 'approve'],
         ]));
@@ -461,7 +460,7 @@ final class ConnectionTest
      */
     private function stepToken(): array
     {
-        $response = wp_remote_post(Endpoints::token(), self::requestArguments([
+        $response = wp_remote_post(Provider::server()->endpoints()->token(), self::requestArguments([
             'headers' => ['Accept' => 'application/json'],
             'body' => [
                 'grant_type' => 'authorization_code',
@@ -628,7 +627,7 @@ final class ConnectionTest
 
         // Deleting the client revokes its tokens with it, which is what puts the
         // access token this run obtained out of use.
-        $deleted = (new ClientRepository())->delete($this->clientId);
+        $deleted = Provider::server()->clients()->delete($this->clientId);
 
         $this->steps[] = [
             'key' => 'cleanup',

@@ -6,8 +6,7 @@ namespace Pollora\McpConnector;
 
 use Pollora\McpConnector\Abilities\AbilityRegistry;
 use Pollora\McpConnector\Admin\SettingsPage;
-use Pollora\McpConnector\OAuth\ExpiredGrantCollector;
-use Pollora\McpConnector\OAuth\OAuthServer;
+use Pollora\McpConnector\OAuth\Provider;
 use Pollora\McpConnector\Server\ExternalScopeGate;
 use Pollora\McpConnector\Server\ServerRegistry;
 use Pollora\McpConnector\Support\Environment;
@@ -80,8 +79,7 @@ final class Plugin
         }
 
         if ($settings->oauthEnabled) {
-            (new OAuthServer($settings))->register();
-            (new ExpiredGrantCollector())->register();
+            Provider::server()->register();
         }
 
         if (is_admin()) {

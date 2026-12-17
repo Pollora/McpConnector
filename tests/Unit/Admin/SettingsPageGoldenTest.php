@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 use Brain\Monkey\Functions;
 use Pollora\McpConnector\Admin\SettingsPage;
-use Pollora\McpConnector\OAuth\Client;
-use Pollora\McpConnector\OAuth\ClientRepository;
-use Pollora\McpConnector\OAuth\TokenRepository;
+use Pollora\OAuthServer\Client;
 use Pollora\McpConnector\Settings;
 
 require_once __DIR__ . '/../../Fixtures/adminsmall-stubs.php';
@@ -95,11 +93,11 @@ describe('the settings screen, whole', function (): void {
             'addressable_post_types' => ['post'],
             'post_types_reviewed' => true,
         ]);
-        $this->setOption(ClientRepository::OPTION, [
+        $this->setOption(\Pollora\McpConnector\OAuth\Provider::names()->clientsOption, [
             'one' => (new Client('one', '', 'First app', ['https://one.test/cb', 'https://one.test/other'], 'none', 100, false))->toArray(),
             'two' => (new Client('two', '', 'Second <app>', ['https://two.test/cb'], 'none', 1700000000, true))->toArray(),
         ]);
-        $this->setOption(TokenRepository::ACCESS_OPTION, [
+        $this->setOption(\Pollora\McpConnector\OAuth\Provider::names()->accessTokensOption, [
             'h1' => ['client_id' => 'one', 'user_id' => 1, 'created_at' => 1700000000, 'expires_at' => 4102444800],
             'h2' => ['client_id' => 'one', 'user_id' => 2, 'created_at' => 1700003600, 'expires_at' => 4102448400],
             'h3' => ['client_id' => 'one', 'user_id' => 2, 'created_at' => 1700000100, 'expires_at' => 4102444900],

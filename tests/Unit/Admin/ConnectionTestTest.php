@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 use Brain\Monkey\Functions;
 use Pollora\McpConnector\Admin\ConnectionTest;
-use Pollora\McpConnector\OAuth\ClientRepository;
-use Pollora\McpConnector\OAuth\Endpoints;
+use Pollora\McpConnector\OAuth\Provider;
 use Pollora\McpConnector\Server\ServerRegistry;
 use Pollora\McpConnector\Settings;
 
@@ -84,7 +83,7 @@ beforeEach(function (): void {
     $this->routes = [
         'discovery' => static fn (): array => connectiontestResponse(200, '{}'),
         'register' => function (string $url, array $args): array {
-            $created = (new ClientRepository())->create('Registered', ['http://127.0.0.1/x']);
+            $created = Provider::server()->clients()->create('Registered', ['http://127.0.0.1/x']);
             $this->clientSecret = $created['secret'];
 
             return connectiontestResponse(201, ['client_id' => $created['client']->id, 'client_secret' => $created['secret']]);
@@ -106,10 +105,10 @@ beforeEach(function (): void {
 
         $name = match (true) {
             str_contains($url, '.well-known') => 'discovery',
-            $url === Endpoints::register() => 'register',
-            $url === Endpoints::token() => 'token',
-            $verb === 'GET' && str_starts_with($url, Endpoints::authorize()) => 'consent',
-            $url === Endpoints::authorize() => 'approve',
+            $url === Provider::server()->endpoints()->register() => 'register',
+            $url === Provider::server()->endpoints()->token() => 'token',
+            $verb === 'GET' && str_starts_with($url, Provider::server()->endpoints()->authorize()) => 'consent',
+            $url === Provider::server()->endpoints()->authorize() => 'approve',
             $url === ServerRegistry::endpointUrl() => match (json_decode($args['body'], true)['method']) {
                 'initialize' => 'initialize',
                 'tools/list' => 'tools',
@@ -211,7 +210,7 @@ describe('a healthy chain', function (): void {
             ->and(connectiontestDetail($answer['payload'], 'MCP transport accepts the token'))->toBe('Handshake completed with Example MCP.')
             ->and(connectiontestDetail($answer['payload'], 'Tool list comes back'))->toBe('2 tools published.')
             ->and(connectiontestDetail($answer['payload'], 'Code exchanges for a token'))->toContain('3600')
-            ->and($this->optionValues[ClientRepository::OPTION] ?? [])->toBe([]);
+            ->and($this->optionValues[Provider::names()->clientsOption] ?? [])->toBe([]);
     });
 
     it('creates the client directly when self-registration is closed', function (): void {
@@ -219,12 +218,12 @@ describe('a healthy chain', function (): void {
 
         $answer = connectiontestRun();
 
-        $registerCalls = array_filter($this->http, static fn (array $call): bool => $call['url'] === Endpoints::register());
+        $registerCalls = array_filter($this->http, static fn (array $call): bool => $call['url'] === Provider::server()->endpoints()->register());
 
         expect($answer['kind'])->toBe('success')
             ->and($registerCalls)->toBe([])
             ->and(connectiontestDetail($answer['payload'], 'Application registers'))->toContain('Self-registration is closed')
-            ->and($this->optionValues[ClientRepository::OPTION] ?? [])->toBe([]);
+            ->and($this->optionValues[Provider::names()->clientsOption] ?? [])->toBe([]);
     });
 
     it('forwards the session id of the handshake and the bearer token to the tool call', function (): void {
@@ -333,12 +332,12 @@ describe('a broken chain', function (): void {
 
     it('reports a client it could not remove, since that one holds a live token', function (): void {
         $this->routes['tools'] = function (): array {
-            (new ClientRepository())->delete('throwaway-client');
+            Provider::server()->clients()->delete('throwaway-client');
 
             return connectiontestResponse(200, ['result' => ['tools' => [['name' => 'a']]]]);
         };
         $this->routes['register'] = function (): array {
-            $created = (new ClientRepository())->create('Registered', ['http://127.0.0.1/x']);
+            $created = Provider::server()->clients()->create('Registered', ['http://127.0.0.1/x']);
 
             return connectiontestResponse(201, ['client_id' => $created['client']->id, 'client_secret' => $created['secret']]);
         };

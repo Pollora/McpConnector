@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Pollora\McpConnector\OAuth\Scope;
+use Pollora\OAuthServer\Scope;
 use Pollora\McpConnector\Server\ExternalScopeGate;
 use Pollora\McpConnector\Settings;
 

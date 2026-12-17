@@ -11,7 +11,7 @@ use Pollora\McpConnector\Abilities\AbilityCategory;
 use Pollora\McpConnector\Abilities\AbilityDefinition;
 use Pollora\McpConnector\Abilities\AbilityGroup as PluginAbilityGroup;
 use Pollora\McpConnector\Abilities\AbilityRegistry;
-use Pollora\McpConnector\OAuth\Scope;
+use Pollora\OAuthServer\Scope;
 use Pollora\McpConnector\Settings;
 
 /**
