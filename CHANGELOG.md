@@ -7,6 +7,15 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## 2.0.0
+
+The abilities now live in [`pollora/content-abilities`](https://github.com/Pollora/content-abilities), so a project can publish them without this plugin. Ability names, category slugs, input schemas, settings, the OAuth server and the four `mcp_connector_*` filters are unchanged, and third-party groups keep implementing `Pollora\McpConnector\Abilities\AbilityGroup`.
+
+### Changed
+
+- **BREAKING**: errors returned by the abilities are coded `content_abilities_not_found`, `content_abilities_forbidden`, `content_abilities_invalid_input` and `content_abilities_wordpress_error` instead of `mcp_connector_*`. The refusal of a write to a read-only token is still `mcp_connector_forbidden`.
+- **BREAKING**: the classes under `Pollora\McpConnector\Abilities\Group` and `Pollora\McpConnector\Formatting`, and `Support\PostTypes`, moved to `Pollora\ContentAbilities\Adapter\Out\WordPress`. `AbilityDefinition`, `AbilityCategory` and `AbilityGroup` keep their names here as aliases; `AbilityCategory` no longer has `label()`, `description()` or `toPackageCategory()`.
+
 ## 1.8.1
 
 Released 2026-12-16.

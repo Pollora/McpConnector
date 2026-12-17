@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "75345cbaf86e2883b91207c8d16a6ce1",
+    "content-hash": "f824ad002d56c3545181575bff461964",
     "packages": [
         {
             "name": "pollora/abilities",
-            "version": "v1.1.0",
+            "version": "v1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Pollora/abilities.git",
-                "reference": "fa209490c51722aa4b54c334f99fb3a8a0f64ebc"
+                "reference": "aaabc41ba22dcc8ab3ccd1bbe547137f30884b93"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Pollora/abilities/zipball/fa209490c51722aa4b54c334f99fb3a8a0f64ebc",
-                "reference": "fa209490c51722aa4b54c334f99fb3a8a0f64ebc",
+                "url": "https://api.github.com/repos/Pollora/abilities/zipball/aaabc41ba22dcc8ab3ccd1bbe547137f30884b93",
+                "reference": "aaabc41ba22dcc8ab3ccd1bbe547137f30884b93",
                 "shasum": ""
             },
             "require": {
@@ -61,10 +61,73 @@
             ],
             "support": {
                 "issues": "https://github.com/Pollora/abilities/issues",
-                "source": "https://github.com/Pollora/abilities/tree/v1.1.0"
+                "source": "https://github.com/Pollora/abilities/tree/v1.2.0"
             },
-            "time": "2026-12-16T15:26:08+00:00",
-            "published-time": "2026-12-16T15:28:53+00:00"
+            "time": "2026-12-16T17:08:48+00:00",
+            "published-time": "2026-12-16T17:11:30+00:00"
+        },
+        {
+            "name": "pollora/content-abilities",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Pollora/content-abilities.git",
+                "reference": "124492f05132fd4530b4465eca243f16a8bf3221"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Pollora/content-abilities/zipball/124492f05132fd4530b4465eca243f16a8bf3221",
+                "reference": "124492f05132fd4530b4465eca243f16a8bf3221",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.3",
+                "pollora/abilities": "^1.2"
+            },
+            "require-dev": {
+                "antecedent/patchwork": "^2.2.6",
+                "brain/monkey": "^2.6",
+                "laravel/pint": "^1.22",
+                "mockery/mockery": "^1.6",
+                "pestphp/pest": "^3.8",
+                "phpstan/phpstan": "^2.1",
+                "pollora/harness": "^0.1.53",
+                "szepeviktor/phpstan-wordpress": "^2.0"
+            },
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ],
+                "psr-4": {
+                    "Pollora\\ContentAbilities\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Amphibee",
+                    "email": "contact@amphibee.fr"
+                }
+            ],
+            "description": "WordPress content management abilities (posts, taxonomies, media, menus, users, site) for the Abilities API and MCP",
+            "keywords": [
+                "abilities",
+                "abilities-api",
+                "ai",
+                "content",
+                "mcp",
+                "wordpress"
+            ],
+            "support": {
+                "issues": "https://github.com/Pollora/content-abilities/issues",
+                "source": "https://github.com/Pollora/content-abilities/tree/v0.1.0"
+            },
+            "time": "2026-12-16T17:21:29+00:00",
+            "published-time": "2026-12-17T10:23:15+00:00"
         }
     ],
     "packages-dev": [
@@ -5504,5 +5567,5 @@
     "platform-overrides": {
         "php": "8.3.0"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

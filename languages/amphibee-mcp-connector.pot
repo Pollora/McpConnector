@@ -2,14 +2,14 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: AmphiBee MCP Connector 1.8.1\n"
+"Project-Id-Version: AmphiBee MCP Connector 2.0.0\n"
 "Report-Msgid-Bugs-To: https://amphibee.fr\n"
 "Last-Translator: AmphiBee\n"
 "Language-Team: AmphiBee\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-03T10:03:26+02:00\n"
+"POT-Creation-Date: 2026-12-17T15:40:56+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: amphibee-mcp-connector\n"
@@ -34,647 +34,438 @@ msgstr ""
 msgid "https://amphibee.fr"
 msgstr ""
 
-#: mcp-connector.php:83
+#: mcp-connector.php:94
 msgid "MCP Connector cannot find its classes. Install the plugin with Composer, or from a release zip."
 msgstr ""
 
-#: src/Abilities/AbilityCategory.php:69
-msgid "Content"
-msgstr ""
-
-#: src/Abilities/AbilityCategory.php:70
-msgid "Taxonomy"
-msgstr ""
-
-#: src/Abilities/AbilityCategory.php:71
-msgid "Media"
-msgstr ""
-
-#: src/Abilities/AbilityCategory.php:72
-msgid "Navigation"
-msgstr ""
-
-#: src/Abilities/AbilityCategory.php:73
-#: src/Abilities/Group/UserGroup.php:48
-msgid "Users"
-msgstr ""
-
-#: src/Abilities/AbilityCategory.php:74
-msgid "Site"
-msgstr ""
-
-#: src/Abilities/AbilityCategory.php:86
-msgid "Read and write posts, pages and other post types."
-msgstr ""
-
-#: src/Abilities/AbilityCategory.php:87
-msgid "Read and write categories, tags and custom taxonomy terms."
-msgstr ""
-
-#: src/Abilities/AbilityCategory.php:88
-msgid "Read and write media library attachments."
-msgstr ""
-
-#: src/Abilities/AbilityCategory.php:89
-msgid "Read and write navigation menus and their items."
-msgstr ""
-
-#: src/Abilities/AbilityCategory.php:90
-msgid "Read user accounts."
-msgstr ""
-
-#: src/Abilities/AbilityCategory.php:91
-msgid "Read site information and update a restricted set of options."
-msgstr ""
-
-#: src/Abilities/Group/ContentGroup.php:53
-msgid "Posts and pages"
-msgstr ""
-
-#: src/Abilities/Group/ContentGroup.php:61
-msgid "List, read, create, update and delete posts, pages and custom post types, and assign their terms."
-msgstr ""
-
-#: src/Abilities/Group/ContentGroup.php:92
-msgid "List posts"
-msgstr ""
-
-#: src/Abilities/Group/ContentGroup.php:175
-msgid "Read a post"
-msgstr ""
-
-#: src/Abilities/Group/ContentGroup.php:202
-msgid "List pages"
-msgstr ""
-
-#: src/Abilities/Group/ContentGroup.php:247
-msgid "Create a post"
-msgstr ""
-
-#: src/Abilities/Group/ContentGroup.php:331
-msgid "Update a post"
-msgstr ""
-
-#: src/Abilities/Group/ContentGroup.php:419
-msgid "Delete a post"
-msgstr ""
-
-#: src/Abilities/Group/ContentGroup.php:461
-msgid "Set post terms"
-msgstr ""
-
-#: src/Abilities/Group/MediaGroup.php:52
-msgid "Media library"
-msgstr ""
-
-#: src/Abilities/Group/MediaGroup.php:60
-msgid "List attachments, import files from a URL, edit attachment metadata, and delete attachments."
-msgstr ""
-
-#: src/Abilities/Group/MediaGroup.php:94
-msgid "Set a featured image"
-msgstr ""
-
-#: src/Abilities/Group/MediaGroup.php:154
-msgid "List media"
-msgstr ""
-
-#: src/Abilities/Group/MediaGroup.php:203
-msgid "Import media from a URL"
-msgstr ""
-
-#: src/Abilities/Group/MediaGroup.php:306
-msgid "Update media metadata"
-msgstr ""
-
-#: src/Abilities/Group/MediaGroup.php:368
-msgid "Delete media"
-msgstr ""
-
-#: src/Abilities/Group/NavigationGroup.php:48
-msgid "Navigation menus"
-msgstr ""
-
-#: src/Abilities/Group/NavigationGroup.php:56
-msgid "Read and edit classic navigation menus, their items and their theme locations."
-msgstr ""
-
-#: src/Abilities/Group/NavigationGroup.php:88
-msgid "List menus"
-msgstr ""
-
-#: src/Abilities/Group/NavigationGroup.php:123
-msgid "Read menu items"
-msgstr ""
-
-#: src/Abilities/Group/NavigationGroup.php:169
-msgid "List menu locations"
-msgstr ""
-
-#: src/Abilities/Group/NavigationGroup.php:206
-msgid "Create a menu"
-msgstr ""
-
-#: src/Abilities/Group/NavigationGroup.php:241
-msgid "Add a menu item"
-msgstr ""
-
-#: src/Abilities/Group/NavigationGroup.php:319
-msgid "Update a menu item"
-msgstr ""
-
-#: src/Abilities/Group/NavigationGroup.php:391
-msgid "Delete a menu item"
-msgstr ""
-
-#: src/Abilities/Group/NavigationGroup.php:432
-msgid "Assign a menu to a location"
-msgstr ""
-
-#: src/Abilities/Group/SiteGroup.php:59
-msgid "Site information"
-msgstr ""
-
-#: src/Abilities/Group/SiteGroup.php:67
-msgid "Read site information, registered post types and the active theme, and update the site title and tagline."
-msgstr ""
-
-#: src/Abilities/Group/SiteGroup.php:107
-msgid "Read site information"
-msgstr ""
-
-#: src/Abilities/Group/SiteGroup.php:146
-msgid "List post types"
-msgstr ""
-
-#: src/Abilities/Group/SiteGroup.php:199
-msgid "Update a site option"
-msgstr ""
-
-#: src/Abilities/Group/TaxonomyGroup.php:47
-msgid "Taxonomies and terms"
-msgstr ""
-
-#: src/Abilities/Group/TaxonomyGroup.php:55
-msgid "List taxonomies, read their terms, and create or delete terms."
-msgstr ""
-
-#: src/Abilities/Group/TaxonomyGroup.php:83
-msgid "List taxonomies"
-msgstr ""
-
-#: src/Abilities/Group/TaxonomyGroup.php:118
-msgid "List terms"
-msgstr ""
-
-#: src/Abilities/Group/TaxonomyGroup.php:182
-msgid "Create a term"
-msgstr ""
-
-#: src/Abilities/Group/TaxonomyGroup.php:252
-msgid "Delete a term"
-msgstr ""
-
-#: src/Abilities/Group/UserGroup.php:56
-msgid "Read the user list and individual profiles. Never writes: no account creation, role change or password reset."
-msgstr ""
-
-#: src/Abilities/Group/UserGroup.php:82
-msgid "List users"
-msgstr ""
-
-#: src/Abilities/Group/UserGroup.php:119
-msgid "Read a user"
-msgstr ""
-
-#: src/Admin/ClientGuides.php:59
+#: src/Admin/ClientGuides.php:57
 msgid "Registers itself on first contact, so there is nothing to create here and nothing to paste back."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:60
+#: src/Admin/ClientGuides.php:58
 msgid "This client registers itself, but self-registration is currently turned off — create a client by hand under Applications first, and add its redirect URIs."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:66
+#: src/Admin/ClientGuides.php:64
 msgid "Claude — web and desktop"
 msgstr ""
 
-#: src/Admin/ClientGuides.php:67
+#: src/Admin/ClientGuides.php:65
 msgid "registers itself"
 msgstr ""
 
-#: src/Admin/ClientGuides.php:69
+#: src/Admin/ClientGuides.php:67
 msgid "Open Claude's settings and find the connectors section. Choose to add a custom or remote connector — the wording moves between releases, but it is the one that asks for a URL rather than offering a directory of ready-made integrations."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:70
+#: src/Admin/ClientGuides.php:68
 msgid "Paste the MCP server URL above as the only value it asks for. Claude finds the authorization server from it."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:71
+#: src/Admin/ClientGuides.php:69
 msgid "Claude opens this site in a browser tab. Sign in if you are not already, then approve the request on the consent screen."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:72
+#: src/Admin/ClientGuides.php:70
 msgid "The tab closes itself and the connector appears as connected. Its tools are then offered in a conversation, one per published ability."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:78
+#: src/Admin/ClientGuides.php:76
 msgid "Claude Code"
 msgstr ""
 
-#: src/Admin/ClientGuides.php:79
+#: src/Admin/ClientGuides.php:77
 msgid "one command"
 msgstr ""
 
-#: src/Admin/ClientGuides.php:81
+#: src/Admin/ClientGuides.php:79
 msgid "Run the add command in a terminal, naming the server whatever you will want to see in the tool list:"
 msgstr ""
 
-#: src/Admin/ClientGuides.php:82
+#: src/Admin/ClientGuides.php:80
 msgid "Start Claude Code and type /mcp. The server is listed as needing authentication; choose it and a browser opens on the consent screen."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:83
+#: src/Admin/ClientGuides.php:81
 msgid "Approve there, and the terminal picks the session up. The authorisation is kept, so this is a first-connection step rather than a daily one."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:89
+#: src/Admin/ClientGuides.php:87
 msgid "ChatGPT"
 msgstr ""
 
-#: src/Admin/ClientGuides.php:90
+#: src/Admin/ClientGuides.php:88
 msgid "availability varies by plan"
 msgstr ""
 
-#: src/Admin/ClientGuides.php:92
+#: src/Admin/ClientGuides.php:90
 msgid "Open the connectors section of ChatGPT's settings and add a custom connector. Custom MCP connectors are not offered on every plan; if the option is absent, that is the reason."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:93
+#: src/Admin/ClientGuides.php:91
 msgid "Paste the MCP server URL and choose OAuth as the authentication method."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:94
+#: src/Admin/ClientGuides.php:92
 msgid "Approve the request on the consent screen this site opens."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:96
+#: src/Admin/ClientGuides.php:94
 msgid "If it will not accept a self-registering connector, create a client by hand under Applications and give ChatGPT the identifier and secret shown there once."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:100
+#: src/Admin/ClientGuides.php:98
 msgid "Cursor, VS Code and other editors"
 msgstr ""
 
-#: src/Admin/ClientGuides.php:101
+#: src/Admin/ClientGuides.php:99
 msgid "a JSON entry"
 msgstr ""
 
-#: src/Admin/ClientGuides.php:103
+#: src/Admin/ClientGuides.php:101
 msgid "These clients keep their MCP servers in a JSON configuration file, reachable from the MCP section of their settings."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:104
+#: src/Admin/ClientGuides.php:102
 msgid "Add one entry with the MCP server URL and an HTTP transport:"
 msgstr ""
 
-#: src/Admin/ClientGuides.php:105
+#: src/Admin/ClientGuides.php:103
 msgid "Reload the window. The server appears in the MCP list, and the first call opens the consent screen in a browser."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:107
+#: src/Admin/ClientGuides.php:105
 msgid "Editors differ on the key naming — some want \"type\": \"http\", some \"transport\": \"http\". If the server never appears, that key is the first thing to check."
 msgstr ""
 
-#: src/Admin/ClientGuides.php:131
+#: src/Admin/ClientGuides.php:129
 msgid "In a terminal"
 msgstr ""
 
-#: src/Admin/ClientGuides.php:140
+#: src/Admin/ClientGuides.php:138
 msgid "In the MCP configuration file"
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:136
+#: src/Admin/ConnectionTest.php:135
 msgid "You are not allowed to run this test."
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:147
+#: src/Admin/ConnectionTest.php:146
 msgid "The built-in OAuth provider is turned off, so there is no chain to walk. Turn it on under Security, or authenticate some other way."
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:167
+#: src/Admin/ConnectionTest.php:166
 msgid "The whole chain works. A client given the URL will connect."
 msgstr ""
 
 #. translators: %s: the label of the first failing step.
-#: src/Admin/ConnectionTest.php:170
+#: src/Admin/ConnectionTest.php:169
 #, php-format
 msgid "Stopped at: %s."
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:190
+#: src/Admin/ConnectionTest.php:189
 msgid "Discovery documents answer"
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:191
+#: src/Admin/ConnectionTest.php:190
 msgid "Application registers"
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:192
+#: src/Admin/ConnectionTest.php:191
 msgid "Consent screen renders"
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:193
+#: src/Admin/ConnectionTest.php:192
 msgid "Approval issues a code"
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:194
+#: src/Admin/ConnectionTest.php:193
 msgid "Code exchanges for a token"
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:195
+#: src/Admin/ConnectionTest.php:194
 msgid "MCP transport accepts the token"
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:196
+#: src/Admin/ConnectionTest.php:195
 msgid "Tool list comes back"
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:207
+#: src/Admin/ConnectionTest.php:206
 msgid "Not reached."
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:248
+#: src/Admin/ConnectionTest.php:247
 msgid "Both are served at their well-known paths."
 msgstr ""
 
 #. translators: %s: the discovery document URL.
-#: src/Admin/ConnectionTest.php:259
+#: src/Admin/ConnectionTest.php:258
 #, php-format
 msgid "%s could not be reached from the site itself, so the rest of this test cannot run either. That may only mean the server has no route back to its own hostname."
 msgstr ""
 
 #. translators: 1: HTTP status, 2: the discovery document URL.
-#: src/Admin/ConnectionTest.php:264
+#: src/Admin/ConnectionTest.php:263
 #, php-format
 msgid "%1$d from %2$s. The web server is blocking /.well-known/; see the fix on the dashboard."
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:287
-#: src/Admin/ConnectionTest.php:303
+#: src/Admin/ConnectionTest.php:286
+#: src/Admin/ConnectionTest.php:302
 msgid "Connection test (temporary)"
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:296
+#: src/Admin/ConnectionTest.php:295
 msgid "Self-registration is closed, so the test created the client directly — which is what you would do by hand for a client that cannot register itself."
 msgstr ""
 
 #. translators: %s: the client identifier.
-#: src/Admin/ConnectionTest.php:327
+#: src/Admin/ConnectionTest.php:326
 #, php-format
 msgid "Registered as %s. It is deleted at the end of this run."
 msgstr ""
 
 #. translators: %s: the URL the endpoint redirected to.
-#: src/Admin/ConnectionTest.php:375
+#: src/Admin/ConnectionTest.php:374
 #, php-format
 msgid "The endpoint redirected to %s instead of rendering the form. The forwarded session was not recognised, which usually means a cache or a proxy in front of the site stripped the cookies."
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:388
+#: src/Admin/ConnectionTest.php:387
 msgid "The endpoint answered, but the response carries no approval form. Something is rendering a page other than the consent screen at that address."
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:394
+#: src/Admin/ConnectionTest.php:393
 msgid "The form rendered, and the forwarded session was recognised."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: src/Admin/ConnectionTest.php:421
+#: src/Admin/ConnectionTest.php:420
 #, php-format
 msgid "The approval answered %d with no redirect. An expired form nonce reports itself this way."
 msgstr ""
 
 #. translators: 1: OAuth error code, 2: the description returned with it.
-#: src/Admin/ConnectionTest.php:435
+#: src/Admin/ConnectionTest.php:434
 #, php-format
 msgid "The endpoint refused with %1$s: %2$s"
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:443
+#: src/Admin/ConnectionTest.php:442
 msgid "The redirect carries no authorization code."
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:450
+#: src/Admin/ConnectionTest.php:449
 msgid "The state parameter came back altered."
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:455
+#: src/Admin/ConnectionTest.php:454
 msgid "A single-use code was issued and returned on the redirect."
 msgstr ""
 
 #. translators: %d: token lifetime in seconds.
-#: src/Admin/ConnectionTest.php:494
+#: src/Admin/ConnectionTest.php:493
 #, php-format
 msgid "A bearer token was issued, valid for %d seconds."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: src/Admin/ConnectionTest.php:524
+#: src/Admin/ConnectionTest.php:523
 #, php-format
 msgid "%d from the MCP endpoint with a token that was just issued. The user this grant belongs to does not hold the required capability, or a security layer is stripping the Authorization header before PHP sees it."
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:533
+#: src/Admin/ConnectionTest.php:532
 msgid "404 from the MCP endpoint. No server is mounted there: either the MCP Adapter is inactive, or every ability group is turned off, in which case no server is created at all."
 msgstr ""
 
 #. translators: %s: the MCP server name.
-#: src/Admin/ConnectionTest.php:557
+#: src/Admin/ConnectionTest.php:556
 #, php-format
 msgid "Handshake completed with %s."
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:560
+#: src/Admin/ConnectionTest.php:559
 msgid "Handshake completed."
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:587
+#: src/Admin/ConnectionTest.php:586
 msgid "The answer carries no tool list."
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:593
+#: src/Admin/ConnectionTest.php:592
 msgid "The endpoint answered with an empty tool list. A client would connect and find nothing to call."
 msgstr ""
 
 #. translators: %d: number of tools.
-#: src/Admin/ConnectionTest.php:601
+#: src/Admin/ConnectionTest.php:600
 #, php-format
 msgid "%d tool published."
 msgid_plural "%d tools published."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/ConnectionTest.php:621
-#: src/Admin/ConnectionTest.php:636
+#: src/Admin/ConnectionTest.php:620
+#: src/Admin/ConnectionTest.php:635
 msgid "Temporary application removed"
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:623
+#: src/Admin/ConnectionTest.php:622
 msgid "Nothing was created, so there is nothing to remove."
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:639
+#: src/Admin/ConnectionTest.php:638
 msgid "The client and every token issued to it during this run are gone."
 msgstr ""
 
 #. translators: %s: the client identifier.
-#: src/Admin/ConnectionTest.php:642
+#: src/Admin/ConnectionTest.php:641
 #, php-format
 msgid "Could not remove %s. Delete it under Applications — it holds a live token until you do."
 msgstr ""
 
 #. translators: 1: HTTP status code, 2: the message returned by the server.
-#: src/Admin/ConnectionTest.php:807
+#: src/Admin/ConnectionTest.php:806
 #, php-format
 msgid "%1$d — %2$s"
 msgstr ""
 
-#: src/Admin/ConnectionTest.php:815
+#: src/Admin/ConnectionTest.php:814
 msgid "The request did not complete. The site could not reach itself over HTTP."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: src/Admin/ConnectionTest.php:820
+#: src/Admin/ConnectionTest.php:819
 #, php-format
 msgid "%d, with nothing usable in the body."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:151
+#: src/Admin/Diagnostics.php:149
 msgid "Abilities API"
 msgstr ""
 
-#: src/Admin/Diagnostics.php:153
+#: src/Admin/Diagnostics.php:151
 msgid "Available. Abilities can be registered and published as tools."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:154
+#: src/Admin/Diagnostics.php:152
 msgid "Unavailable. It ships with WordPress 6.9 and later; on an older install, activate the Abilities API feature plugin. Nothing is published until it is there."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:169
-#: src/Admin/Diagnostics.php:177
+#: src/Admin/Diagnostics.php:167
+#: src/Admin/Diagnostics.php:175
 msgid "MCP Adapter"
 msgstr ""
 
-#: src/Admin/Diagnostics.php:170
+#: src/Admin/Diagnostics.php:168
 msgid "Active. It turns the registered abilities into MCP tools and serves the transport."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:178
+#: src/Admin/Diagnostics.php:176
 msgid "Not active, so no MCP endpoint is served. Everything else on this screen keeps working — the OAuth provider, the abilities — but a client would have nothing to connect to. It is distributed from GitHub rather than wordpress.org, so it cannot be installed from the plugin screen."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:180
+#: src/Admin/Diagnostics.php:178
 msgid "Install it by hand"
 msgstr ""
 
-#: src/Admin/Diagnostics.php:207
+#: src/Admin/Diagnostics.php:205
 msgid "Pretty permalinks"
 msgstr ""
 
-#: src/Admin/Diagnostics.php:209
+#: src/Admin/Diagnostics.php:207
 msgid "A permalink structure is set, so the advertised URLs resolve."
 msgstr ""
 
 #. translators: %s: the Settings → Permalinks screen URL.
-#: src/Admin/Diagnostics.php:212
+#: src/Admin/Diagnostics.php:210
 #, php-format
 msgid "Disabled. The REST API still answers through its ?rest_route= form, which no client will guess, and the discovery documents would advertise URLs that 404. Set any structure but \"Plain\" under %s."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:230
+#: src/Admin/Diagnostics.php:228
 msgid "HTTPS"
 msgstr ""
 
-#: src/Admin/Diagnostics.php:232
+#: src/Admin/Diagnostics.php:230
 msgid "The site is served over TLS."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:233
+#: src/Admin/Diagnostics.php:231
 msgid "The site is served over plain HTTP. A remote client will refuse the endpoint outright; this is only workable for local development."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:257
-#: src/Admin/Diagnostics.php:269
-#: src/Admin/SettingsPage.php:1258
+#: src/Admin/Diagnostics.php:255
+#: src/Admin/Diagnostics.php:267
+#: src/Admin/SettingsPage.php:1284
 msgid "Required capability"
 msgstr ""
 
 #. translators: %s: capability name.
-#: src/Admin/Diagnostics.php:260
+#: src/Admin/Diagnostics.php:258
 #, php-format
 msgid "No role on this site grants %s, so nobody can approve a client or reach the endpoint. Either the capability is misspelt, or it is granted per-user by a plugin this check cannot see."
 msgstr ""
 
 #. translators: 1: capability name, 2: comma-separated role names.
-#: src/Admin/Diagnostics.php:273
+#: src/Admin/Diagnostics.php:271
 #, php-format
 msgid "You hold %1$s. Granted by: %2$s."
 msgstr ""
 
 #. translators: 1: capability name, 2: comma-separated role names.
-#: src/Admin/Diagnostics.php:279
+#: src/Admin/Diagnostics.php:277
 #, php-format
 msgid "You do not hold %1$s, so you can configure the connector but not authorise a client against your own account. Granted by: %2$s."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:307
-#: src/Admin/Diagnostics.php:323
-#: src/Admin/Diagnostics.php:335
+#: src/Admin/Diagnostics.php:305
+#: src/Admin/Diagnostics.php:321
+#: src/Admin/Diagnostics.php:333
 msgid "Discovery documents"
 msgstr ""
 
-#: src/Admin/Diagnostics.php:308
+#: src/Admin/Diagnostics.php:306
 msgid "Both documents answer with JSON at their well-known paths, which is where RFC 8414 and RFC 9728 pin them."
 msgstr ""
 
 #. translators: %s: the discovery document URL.
-#: src/Admin/Diagnostics.php:326
+#: src/Admin/Diagnostics.php:324
 #, php-format
 msgid "Could not reach %s from the site itself. That may only mean the server has no route back to its own hostname; open the URL in a browser to settle it. A client will need it to answer with JSON."
 msgstr ""
 
 #. translators: 1: HTTP status code, 2: the discovery document URL.
-#: src/Admin/Diagnostics.php:338
+#: src/Admin/Diagnostics.php:336
 #, php-format
 msgid "%1$d from %2$s, where a client expects JSON. The web server is almost certainly blocking /.well-known/: the near-universal rule against hidden files catches it too, and refuses the request before PHP is reached — which is why nothing appears in any WordPress log. On Apache, look for a RedirectMatch or a Files rule on names beginning with a dot."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:343
+#: src/Admin/Diagnostics.php:341
 msgid "In the nginx site configuration"
 msgstr ""
 
-#: src/Admin/Diagnostics.php:362
+#: src/Admin/Diagnostics.php:360
 msgid "OAuth provider"
 msgstr ""
 
-#: src/Admin/Diagnostics.php:363
+#: src/Admin/Diagnostics.php:361
 msgid "Disabled, so no discovery, authorization or token endpoint is served. Remote clients such as Claude cannot connect unless something else on the site handles authentication."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:389
-#: src/Admin/Diagnostics.php:397
+#: src/Admin/Diagnostics.php:387
+#: src/Admin/Diagnostics.php:395
 msgid "Published tools"
 msgstr ""
 
-#: src/Admin/Diagnostics.php:390
+#: src/Admin/Diagnostics.php:388
 msgid "No ability group is enabled and no third-party ability is selected, so a client would connect successfully and find nothing to call."
 msgstr ""
 
 #. translators: %d: number of abilities registered so far in this request.
-#: src/Admin/Diagnostics.php:401
+#: src/Admin/Diagnostics.php:399
 #, php-format
 msgid "%d ability registered in this request."
 msgid_plural "%d abilities registered in this request."
@@ -682,7 +473,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of enabled ability groups.
-#: src/Admin/Diagnostics.php:411
+#: src/Admin/Diagnostics.php:409
 #, php-format
 msgid "%d ability group enabled. Abilities register on demand, so the live count comes from the endpoint rather than from this screen."
 msgid_plural "%d ability groups enabled. Abilities register on demand, so the live count comes from the endpoint rather than from this screen."
@@ -735,561 +526,561 @@ msgstr ""
 msgid "The test needs JavaScript. The checks above are established without it."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:143
-#: src/Admin/SettingsPage.php:144
-#: src/Admin/SettingsPage.php:732
-#: src/Admin/Wizard.php:171
+#: src/Admin/SettingsPage.php:128
+#: src/Admin/SettingsPage.php:129
+#: src/Admin/SettingsPage.php:758
+#: src/Admin/Wizard.php:167
 msgid "MCP Connector"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:152
-#: src/Admin/SettingsPage.php:153
+#: src/Admin/SettingsPage.php:137
+#: src/Admin/SettingsPage.php:138
 msgid "Set up MCP Connector"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:244
+#: src/Admin/SettingsPage.php:227
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:288
+#: src/Admin/SettingsPage.php:271
 msgid "Running the whole chain…"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:289
+#: src/Admin/SettingsPage.php:272
 msgid "The test could not be completed."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:290
+#: src/Admin/SettingsPage.php:273
 msgid "Copied"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:291
+#: src/Admin/SettingsPage.php:274
 msgid "Press Ctrl+C"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:479
+#: src/Admin/SettingsPage.php:461
 msgid "Manually created client"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:549
-#: src/Admin/SettingsPage.php:950
+#: src/Admin/SettingsPage.php:575
+#: src/Admin/SettingsPage.php:976
 msgid "Dashboard"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:550
+#: src/Admin/SettingsPage.php:576
 msgid "Health, and what is wrong"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:553
-#: src/Admin/SettingsPage.php:1009
+#: src/Admin/SettingsPage.php:579
+#: src/Admin/SettingsPage.php:1035
 msgid "Connect"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:554
+#: src/Admin/SettingsPage.php:580
 msgid "The URL, and what to do with it"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:557
-#: src/Admin/SettingsPage.php:1044
+#: src/Admin/SettingsPage.php:583
+#: src/Admin/SettingsPage.php:1070
 msgid "Tools"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:558
+#: src/Admin/SettingsPage.php:584
 msgid "What a client may call"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:561
-#: src/Admin/SettingsPage.php:1252
+#: src/Admin/SettingsPage.php:587
+#: src/Admin/SettingsPage.php:1278
 msgid "Security"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:562
+#: src/Admin/SettingsPage.php:588
 msgid "Who gets in, and how far"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:565
-#: src/Admin/SettingsPage.php:1311
+#: src/Admin/SettingsPage.php:591
+#: src/Admin/SettingsPage.php:1337
 msgid "Applications"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:566
+#: src/Admin/SettingsPage.php:592
 msgid "Connected clients and tokens"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:569
-#: src/Admin/SettingsPage.php:1443
+#: src/Admin/SettingsPage.php:595
+#: src/Admin/SettingsPage.php:1469
 msgid "Advanced"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:570
+#: src/Admin/SettingsPage.php:596
 msgid "Names and addresses"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:715
+#: src/Admin/SettingsPage.php:741
 msgid "Ready to connect"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:716
+#: src/Admin/SettingsPage.php:742
 msgid "Needs attention"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:717
+#: src/Admin/SettingsPage.php:743
 msgid "Nothing can connect"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:733
+#: src/Admin/SettingsPage.php:759
 msgid "What this site lets an AI client read, write and call — and who is allowed to."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:770
+#: src/Admin/SettingsPage.php:796
 msgid "Settings saved."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:774
+#: src/Admin/SettingsPage.php:800
 msgid "Application removed and its tokens revoked."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:778
+#: src/Admin/SettingsPage.php:804
 msgid "At least one valid redirect URI is required."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:811
+#: src/Admin/SettingsPage.php:837
 msgid "Application created — copy these now"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:812
+#: src/Admin/SettingsPage.php:838
 msgid "The secret is stored only as a hash. This is the one time it can be read."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:817
+#: src/Admin/SettingsPage.php:843
 msgid "Client ID"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:819
+#: src/Admin/SettingsPage.php:845
 msgid "Identifies the application. Not secret."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:824
+#: src/Admin/SettingsPage.php:850
 msgid "Client secret"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:826
+#: src/Admin/SettingsPage.php:852
 msgid "Proves the application is itself. Treat it as a password; it will not be shown again."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:849
+#: src/Admin/SettingsPage.php:875
 msgid "Settings sections"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:894
+#: src/Admin/SettingsPage.php:920
 msgid "Saving writes every panel at once, including the ones you have not opened."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:895
+#: src/Admin/SettingsPage.php:921
 msgid "Save settings"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:951
+#: src/Admin/SettingsPage.php:977
 msgid "Whether a client can connect right now, and if not, which link of the chain is broken."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:964
+#: src/Admin/SettingsPage.php:990
 msgid "Connected"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:966
-#: src/Admin/SettingsPage.php:1371
+#: src/Admin/SettingsPage.php:992
+#: src/Admin/SettingsPage.php:1397
 msgid "Registered"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:968
-#: src/Admin/SettingsPage.php:1369
+#: src/Admin/SettingsPage.php:994
+#: src/Admin/SettingsPage.php:1395
 msgid "Live tokens"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:970
+#: src/Admin/SettingsPage.php:996
 msgid "Post types"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:974
+#: src/Admin/SettingsPage.php:1000
 msgid "Checks"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:981
+#: src/Admin/SettingsPage.php:1007
 msgid "The discovery answer is cached for five minutes, since the usual sequence is to read this, change the server, and come back."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:983
-#: src/Admin/Wizard.php:305
+#: src/Admin/SettingsPage.php:1009
+#: src/Admin/Wizard.php:319
 msgid "Ask the server again"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:986
+#: src/Admin/SettingsPage.php:1012
 msgid "End-to-end test"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:992
+#: src/Admin/SettingsPage.php:1018
 msgid "Run the setup assistant again"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1010
+#: src/Admin/SettingsPage.php:1036
 msgid "One address is all a client needs. It reads everything else — the authorization server, the token endpoint, the tool list — from there."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1015
-#: src/Admin/Wizard.php:397
+#: src/Admin/SettingsPage.php:1041
+#: src/Admin/Wizard.php:411
 msgid "MCP server URL"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1017
+#: src/Admin/SettingsPage.php:1043
 msgid "This is the only value to hand over. Anything a client asks for beyond it, it can already work out."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1020
+#: src/Admin/SettingsPage.php:1046
 msgid "Client by client"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1023
+#: src/Admin/SettingsPage.php:1049
 msgid "The other addresses"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1026
+#: src/Admin/SettingsPage.php:1052
 msgid "Nothing needs to be given these; they are here because when a connection fails, the next question is which of them answers."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1045
+#: src/Admin/SettingsPage.php:1071
 msgid "Every published ability becomes one tool in the client. What is not here is refused, whatever a client asks for."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1048
+#: src/Admin/SettingsPage.php:1074
 msgid "Ability groups"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1074
+#: src/Admin/SettingsPage.php:1100
 msgid "Addressable post types"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1077
+#: src/Admin/SettingsPage.php:1103
 msgid "Which types a client may list, read and write. A site accumulates types that are storage rather than content, and those have no business being offered to a model."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1095
+#: src/Admin/SettingsPage.php:1121
 msgid "not public"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1122
+#: src/Admin/SettingsPage.php:1148
 msgid "Abilities from other plugins"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1127
+#: src/Admin/SettingsPage.php:1153
 msgid "No other active plugin publishes abilities for MCP."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1135
+#: src/Admin/SettingsPage.php:1161
 msgid "Publishing these here puts them in the same connector, so a client sees one set of tools rather than one server per plugin. Each keeps its own permission checks. They are grouped by what their provider says about them, which is the only thing that separates reading a field from deleting a field group."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1146
+#: src/Admin/SettingsPage.php:1172
 msgid "These are the recommended defaults, in force until you save this screen. Reading is selected wherever a plugin declares it; anything a shipped profile marks as structural is not."
 msgstr ""
 
 #. translators: %d: number of abilities offered by one plugin.
-#: src/Admin/SettingsPage.php:1160
+#: src/Admin/SettingsPage.php:1186
 #, php-format
 msgid "%d ability offered"
 msgid_plural "%d abilities offered"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/SettingsPage.php:1203
+#: src/Admin/SettingsPage.php:1229
 #: src/Server/ExternalAbility.php:95
 msgid "Reads only"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1204
+#: src/Admin/SettingsPage.php:1230
 msgid "The provider declares these read-only."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1208
+#: src/Admin/SettingsPage.php:1234
 #: src/Server/ExternalAbility.php:103
 msgid "Writes"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1209
+#: src/Admin/SettingsPage.php:1235
 msgid "Declared as changing something, without claiming to destroy anything."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1213
+#: src/Admin/SettingsPage.php:1239
 msgid "Writes, and may delete or overwrite"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1214
+#: src/Admin/SettingsPage.php:1240
 msgid "The provider marks these destructive."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1218
+#: src/Admin/SettingsPage.php:1244
 msgid "Undeclared"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1219
+#: src/Admin/SettingsPage.php:1245
 msgid "The provider says nothing about what these do. Silence is not a claim of harmlessness."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1253
+#: src/Admin/SettingsPage.php:1279
 msgid "Three decisions: who may authorise a client, how far a client may reach, and whether a client may introduce itself."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1259
+#: src/Admin/SettingsPage.php:1285
 msgid "A user needs this to authorise a client and to reach the endpoint. It is checked again on every token refresh, so demoting a user disconnects them rather than merely stopping them from reconnecting."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1268
+#: src/Admin/SettingsPage.php:1294
 msgid "Read-only mode"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1269
+#: src/Admin/SettingsPage.php:1295
 msgid "Abilities that would change the site are not registered at all — not refused at call time, absent from the tool list. This is the safe way to bring a connector up on a live site: prove the transport and the authentication first."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1275
+#: src/Admin/SettingsPage.php:1301
 msgid "Built-in OAuth 2.1 provider"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1276
+#: src/Admin/SettingsPage.php:1302
 msgid "Serves the discovery, authorization, token and registration endpoints. Required for a remote client such as Claude. Turn it off only if something else on the site handles authentication."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1282
-#: src/Admin/Wizard.php:354
+#: src/Admin/SettingsPage.php:1308
+#: src/Admin/Wizard.php:368
 msgid "Let clients register themselves"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1283
+#: src/Admin/SettingsPage.php:1309
 msgid "RFC 7591, and what makes a one-click connection possible. Registering grants nothing on its own: a user still has to approve the request on the consent screen, holding the capability above. Turn it off to require that every application be created by hand."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1292
+#: src/Admin/SettingsPage.php:1318
 msgid "Read-only mode is on, so the write-side tools are absent from the tool list whatever the Tools panel says."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1312
+#: src/Admin/SettingsPage.php:1338
 msgid "Every client that has registered against this site. Removing one revokes its tokens with it, and the application is disconnected on its next call."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1318
+#: src/Admin/SettingsPage.php:1344
 msgid "Nothing registered yet. Connecting from a client registers it automatically, or create one below."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1367
+#: src/Admin/SettingsPage.php:1393
 msgid "self-registered"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1373
+#: src/Admin/SettingsPage.php:1399
 msgid "Token last issued"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1377
+#: src/Admin/SettingsPage.php:1403
 msgid "never"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1382
+#: src/Admin/SettingsPage.php:1408
 msgid "Remove this application and revoke its tokens?"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1384
+#: src/Admin/SettingsPage.php:1410
 msgid "Remove"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1396
+#: src/Admin/SettingsPage.php:1422
 msgid "Create an application by hand"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1399
+#: src/Admin/SettingsPage.php:1425
 msgid "For a client that will not register itself, or for a site that keeps self-registration closed. The secret is shown once, at creation."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1407
+#: src/Admin/SettingsPage.php:1433
 msgid "Name"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1408
+#: src/Admin/SettingsPage.php:1434
 msgid "Shown in this list and on the consent screen the user approves."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1416
+#: src/Admin/SettingsPage.php:1442
 msgid "Redirect URIs"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1417
+#: src/Admin/SettingsPage.php:1443
 msgid "One per line, matched exactly — a URI differing by so much as a trailing slash is refused. The values below are the ones the Claude applications use."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1428
+#: src/Admin/SettingsPage.php:1454
 msgid "Create application"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1444
+#: src/Admin/SettingsPage.php:1470
 msgid "Both of these are baked into what a connected client already knows. Changing either is a reconnection, not a setting."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1449
+#: src/Admin/SettingsPage.php:1475
 msgid "Ability namespace"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1450
+#: src/Admin/SettingsPage.php:1476
 msgid "Prefixes every ability, and with it every MCP tool name. Changing it renames the tools a connected client has already learned, which reads to it as the old ones disappearing."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1457
+#: src/Admin/SettingsPage.php:1483
 msgid "Server route"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1458
+#: src/Admin/SettingsPage.php:1484
 msgid "The last segment of the MCP endpoint URL. Changing it invalidates the address already handed to every client."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1465
+#: src/Admin/SettingsPage.php:1491
 msgid "The endpoint currently answers at:"
 msgstr ""
 
 #. translators: %s: number of published entries.
-#: src/Admin/SettingsPage.php:1489
+#: src/Admin/SettingsPage.php:1515
 #, php-format
 msgid "%s published"
 msgid_plural "%s published"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Wizard.php:157
+#: src/Admin/Wizard.php:153
 msgid "Preparation"
 msgstr ""
 
-#: src/Admin/Wizard.php:158
+#: src/Admin/Wizard.php:154
 msgid "Reach"
 msgstr ""
 
-#: src/Admin/Wizard.php:159
+#: src/Admin/Wizard.php:155
 msgid "The URL"
 msgstr ""
 
-#: src/Admin/Wizard.php:160
+#: src/Admin/Wizard.php:156
 msgid "Verify"
 msgstr ""
 
-#: src/Admin/Wizard.php:176
+#: src/Admin/Wizard.php:172
 msgid "Setup steps"
 msgstr ""
 
-#: src/Admin/Wizard.php:207
+#: src/Admin/Wizard.php:203
 msgid "Leave the assistant"
 msgstr ""
 
 #. translators: 1: current step number, 2: total number of steps.
-#: src/Admin/Wizard.php:228
+#: src/Admin/Wizard.php:224
 #, php-format
 msgid "Step %1$d of %2$d"
 msgstr ""
 
-#: src/Admin/Wizard.php:285
+#: src/Admin/Wizard.php:299
 msgid "Something here blocks every client"
 msgstr ""
 
-#: src/Admin/Wizard.php:286
+#: src/Admin/Wizard.php:300
 msgid "The site is ready"
 msgstr ""
 
-#: src/Admin/Wizard.php:288
+#: src/Admin/Wizard.php:302
 msgid "Not one client will connect until this is fixed, whatever it is and however it is configured. Each failure below states the change that fixes it."
 msgstr ""
 
-#: src/Admin/Wizard.php:289
+#: src/Admin/Wizard.php:303
 msgid "Nothing here would stop a client from connecting. Anything marked as needing attention is worth a look, but the chain holds."
 msgstr ""
 
-#: src/Admin/Wizard.php:297
+#: src/Admin/Wizard.php:311
 msgid "The discovery documents are the link that fails most often, and the only one that leaves no trace: a web server blocking /.well-known/ refuses the request before PHP is reached. The answer is cached for five minutes, so change the server, then ask again."
 msgstr ""
 
-#: src/Admin/Wizard.php:311
-#: src/Admin/Wizard.php:426
+#: src/Admin/Wizard.php:325
+#: src/Admin/Wizard.php:440
 msgid "Continue"
 msgstr ""
 
-#: src/Admin/Wizard.php:321
+#: src/Admin/Wizard.php:335
 msgid "Continue anyway"
 msgstr ""
 
-#: src/Admin/Wizard.php:334
+#: src/Admin/Wizard.php:348
 msgid "How far it may reach"
 msgstr ""
 
-#: src/Admin/Wizard.php:335
+#: src/Admin/Wizard.php:349
 msgid "Two decisions worth making before anything connects. Everything else — which ability groups, which post types, which third-party abilities — has a working default and can wait."
 msgstr ""
 
-#: src/Admin/Wizard.php:347
+#: src/Admin/Wizard.php:361
 msgid "Start read-only"
 msgstr ""
 
-#: src/Admin/Wizard.php:348
+#: src/Admin/Wizard.php:362
 msgid "Abilities that would change the site are not registered at all, so they are absent from the tool list rather than refused when called. The safe way to bring a connector up on a live site: prove the transport and the authentication first, then come back and turn it off."
 msgstr ""
 
-#: src/Admin/Wizard.php:355
+#: src/Admin/Wizard.php:369
 msgid "What makes a one-click connection possible: the client introduces itself and gets an identifier. It grants nothing on its own — a user still has to approve the request, holding the capability below. Turned off, every application has to be created by hand first."
 msgstr ""
 
 #. translators: 1: capability name, 2: number of addressable post types.
-#: src/Admin/Wizard.php:365
+#: src/Admin/Wizard.php:379
 #, php-format
 msgid "A user needs the %1$s capability to approve a client and to reach the endpoint, and %2$d post types are currently addressable. Both are adjustable afterwards, under Security and Tools."
 msgstr ""
 
-#: src/Admin/Wizard.php:376
+#: src/Admin/Wizard.php:390
 msgid "Save and continue"
 msgstr ""
 
-#: src/Admin/Wizard.php:389
+#: src/Admin/Wizard.php:403
 msgid "Hand over the URL"
 msgstr ""
 
-#: src/Admin/Wizard.php:390
+#: src/Admin/Wizard.php:404
 msgid "This is the only thing the client needs. It reads the authorization server, the token endpoint and the tool list from it."
 msgstr ""
 
-#: src/Admin/Wizard.php:399
+#: src/Admin/Wizard.php:413
 msgid "Paste this into the client. Nothing else has to be copied across, unless the client cannot register itself."
 msgstr ""
 
-#: src/Admin/Wizard.php:402
+#: src/Admin/Wizard.php:416
 msgid "Then, in the client"
 msgstr ""
 
 #. translators: %d: number of registered clients.
-#: src/Admin/Wizard.php:410
+#: src/Admin/Wizard.php:424
 #, php-format
 msgid "%d application has already registered against this site but holds no live token, which means it introduced itself and the approval never completed."
 msgid_plural "%d applications have already registered against this site but hold no live token, which means they introduced themselves and the approval never completed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Wizard.php:439
+#: src/Admin/Wizard.php:453
 msgid "Something is connected"
 msgstr ""
 
-#: src/Admin/Wizard.php:439
+#: src/Admin/Wizard.php:453
 msgid "See it work"
 msgstr ""
 
-#: src/Admin/Wizard.php:441
+#: src/Admin/Wizard.php:455
 msgid "An application holds a live token, which means the whole chain completed at least once. The test below re-walks it under its own throwaway credentials, which is the way to find out whether it still works."
 msgstr ""
 
-#: src/Admin/Wizard.php:442
+#: src/Admin/Wizard.php:456
 msgid "Nothing holds a live token yet. Either the approval has not been made in the client, or something in the chain refuses it — the test below walks the same path a client does and reports where it stops."
 msgstr ""
 
-#: src/Admin/Wizard.php:453
+#: src/Admin/Wizard.php:467
 msgid "Finish"
 msgstr ""
 
@@ -1297,39 +1088,39 @@ msgstr ""
 msgid "An access token issued by the MCP connector only works with the MCP endpoint."
 msgstr ""
 
-#: src/OAuth/ConsentScreen.php:80
-#: src/OAuth/ConsentScreen.php:106
+#: src/OAuth/ConsentScreen.php:78
+#: src/OAuth/ConsentScreen.php:104
 msgid "Authorise access"
 msgstr ""
 
 #. translators: 1: client application name, 2: site name.
-#: src/OAuth/ConsentScreen.php:83
+#: src/OAuth/ConsentScreen.php:81
 #, php-format
 msgid "%1$s is asking to connect to %2$s on your behalf. It will be able to:"
 msgstr ""
 
 #. translators: 1: user display name, 2: user login.
-#: src/OAuth/ConsentScreen.php:90
+#: src/OAuth/ConsentScreen.php:88
 #, php-format
 msgid "Acting as %1$s (%2$s). Everything it does will be recorded as done by you."
 msgstr ""
 
-#: src/OAuth/ConsentScreen.php:97
+#: src/OAuth/ConsentScreen.php:95
 msgid "Allow access"
 msgstr ""
 
-#: src/OAuth/ConsentScreen.php:98
+#: src/OAuth/ConsentScreen.php:96
 msgid "Cancel"
 msgstr ""
 
 #. translators: %s: the redirect URI the authorization code will be sent to.
-#: src/OAuth/ConsentScreen.php:101
+#: src/OAuth/ConsentScreen.php:99
 #, php-format
 msgid "You will be returned to %s."
 msgstr ""
 
 #. translators: %s: site name.
-#: src/OAuth/ConsentScreen.php:138
+#: src/OAuth/ConsentScreen.php:136
 #, php-format
 msgid "Back to %s"
 msgstr ""
@@ -1378,35 +1169,35 @@ msgstr ""
 msgid "Unnamed MCP client"
 msgstr ""
 
-#: src/OAuth/Controller/TokenController.php:67
+#: src/OAuth/Controller/TokenController.php:63
 msgid "Supported grant types are authorization_code and refresh_token."
 msgstr ""
 
-#: src/OAuth/Controller/TokenController.php:106
+#: src/OAuth/Controller/TokenController.php:115
 msgid "The authorization code is unknown, expired, already used, or was issued to a different client."
 msgstr ""
 
-#: src/OAuth/Controller/TokenController.php:113
+#: src/OAuth/Controller/TokenController.php:122
 msgid "The authorization code was issued to a different client."
 msgstr ""
 
-#: src/OAuth/Controller/TokenController.php:122
+#: src/OAuth/Controller/TokenController.php:131
 msgid "The redirect URI does not match the one used to obtain this code."
 msgstr ""
 
-#: src/OAuth/Controller/TokenController.php:129
+#: src/OAuth/Controller/TokenController.php:138
 msgid "The PKCE code verifier does not match the challenge."
 msgstr ""
 
-#: src/OAuth/Controller/TokenController.php:151
+#: src/OAuth/Controller/TokenController.php:160
 msgid "The refresh token is unknown, expired, already used, or was issued to a different client."
 msgstr ""
 
-#: src/OAuth/Controller/TokenController.php:158
+#: src/OAuth/Controller/TokenController.php:167
 msgid "The refresh token was issued to a different client."
 msgstr ""
 
-#: src/OAuth/Controller/TokenController.php:183
+#: src/OAuth/Controller/TokenController.php:193
 msgid "The user this grant belongs to no longer has permission to use this connector."
 msgstr ""
 
@@ -1414,19 +1205,19 @@ msgstr ""
 msgid "The authorization could not be completed. Authorize the application again."
 msgstr ""
 
-#: src/OAuth/Controller/TokenController.php:256
+#: src/OAuth/Controller/TokenController.php:286
 msgid "Client authentication failed."
 msgstr ""
 
-#: src/OAuth/Scope.php:149
+#: src/OAuth/Scope.php:145
 msgid "Read your posts, pages, media and site settings."
 msgstr ""
 
-#: src/OAuth/Scope.php:150
+#: src/OAuth/Scope.php:146
 msgid "Create, change and delete your posts, pages, media and menus."
 msgstr ""
 
-#: src/Plugin.php:112
+#: src/Plugin.php:117
 msgid "MCP Connector:"
 msgstr ""
 
@@ -1439,13 +1230,13 @@ msgid "Undeclared — the provider says nothing about what this does"
 msgstr ""
 
 #. translators: %s: the site title.
-#: src/Server/ServerRegistry.php:113
+#: src/Server/ServerRegistry.php:125
 #, php-format
 msgid "%s MCP server"
 msgstr ""
 
 #. translators: %s: the site URL.
-#: src/Server/ServerRegistry.php:118
+#: src/Server/ServerRegistry.php:174
 #, php-format
 msgid "Manage content on the WordPress site at %s."
 msgstr ""
@@ -1462,20 +1253,8 @@ msgstr ""
 msgid "Pretty permalinks are disabled. The MCP and OAuth endpoints are only reachable at the URLs advertised to clients when a permalink structure is set."
 msgstr ""
 
-#. translators: 1: kind of record, 2: identifier that was looked up.
-#: src/Support/Failure.php:45
-#, php-format
-msgid "No %1$s found for \"%2$s\"."
-msgstr ""
-
 #. translators: %s: the attempted action.
-#: src/Support/Failure.php:66
+#: src/Support/Failure.php:44
 #, php-format
 msgid "The authenticated user is not allowed to %s."
-msgstr ""
-
-#. translators: 1: the attempted action, 2: the underlying error message.
-#: src/Support/Failure.php:105
-#, php-format
-msgid "Could not %1$s: %2$s"
 msgstr ""
