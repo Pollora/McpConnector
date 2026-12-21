@@ -792,6 +792,14 @@ msgid_plural "%d abilities offered"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/Admin/SettingsPage.php:1235
+msgid "This site also has the MCP Access screen of the AI plugin. What is hidden there is never published here, this plugin's own abilities included."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1237
+msgid "Open MCP Access"
+msgstr ""
+
 #: src/Admin/SettingsPage.php:1228
 #: src/Server/ExternalAbility.php:95
 msgid "Reads only"
@@ -1124,12 +1132,4 @@ msgstr ""
 #: src/Support/Failure.php:44
 #, php-format
 msgid "The authenticated user is not allowed to %s."
-msgstr ""
-
-#: src/Admin/SettingsPage.php
-msgid "This site also has the MCP Access screen of the AI plugin. What is hidden there is never published here, this plugin's own abilities included."
-msgstr ""
-
-#: src/Admin/SettingsPage.php
-msgid "Open MCP Access"
 msgstr ""
