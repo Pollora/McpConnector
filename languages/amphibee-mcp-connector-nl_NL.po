@@ -284,11 +284,11 @@ msgstr "MCP Adapter"
 msgid "Active. It turns the registered abilities into MCP tools and serves the transport."
 msgstr "Actief. Hij maakt van de geregistreerde vaardigheden MCP-tools en serveert het transport."
 
-msgid "Not active, so no MCP endpoint is served. Everything else on this screen keeps working — the OAuth provider, the abilities — but a client would have nothing to connect to. It is distributed from GitHub rather than wordpress.org, so it cannot be installed from the plugin screen."
-msgstr "Niet actief, er wordt dus geen MCP-endpoint geserveerd. Al het andere op dit scherm blijft werken — de OAuth-provider, de vaardigheden — maar een client zou nergens verbinding mee kunnen maken. Hij wordt via GitHub verspreid en niet via wordpress.org, en kan dus niet vanaf het pluginscherm worden geïnstalleerd."
+msgid "Not active, so no MCP endpoint is served. Everything else on this screen keeps working — the OAuth provider, the abilities — but a client would have nothing to connect to. Activate it, or install it from Plugins → Add New, where it is listed as MCP Adapter."
+msgstr "Niet actief, er wordt dus geen MCP-endpoint geserveerd. Al het andere op dit scherm blijft werken — de OAuth-provider, de vaardigheden — maar een client zou nergens verbinding mee kunnen maken. Activeer hem, of installeer hem via Plugins → Nieuwe toevoegen, waar hij als MCP Adapter staat vermeld."
 
-msgid "Install it by hand"
-msgstr "Met de hand installeren"
+msgid "Or install it with WP-CLI"
+msgstr "Of installeer hem met WP-CLI"
 
 msgid "Pretty permalinks"
 msgstr "Mooie permalinks"
@@ -837,8 +837,8 @@ msgstr "Inhoud beheren van de WordPress-site op %s."
 msgid "The Abilities API is unavailable. It ships with WordPress 6.9 and later; on older versions, install the Abilities API feature plugin."
 msgstr "De Abilities API is niet beschikbaar. Hij wordt meegeleverd met WordPress 6.9 en later; op oudere versies installeert u de plugin Abilities API."
 
-msgid "The MCP Adapter plugin is not active, so no MCP endpoint is served. It is not on wordpress.org and cannot be installed from the plugin screen — download it from https://github.com/WordPress/mcp-adapter and unpack it into wp-content/plugins/mcp-adapter/."
-msgstr "De plugin MCP Adapter is niet actief, er wordt dus geen MCP-endpoint geserveerd. Hij staat niet op wordpress.org en kan niet vanaf het pluginscherm worden geïnstalleerd — download hem op https://github.com/WordPress/mcp-adapter en pak hem uit in wp-content/plugins/mcp-adapter/."
+msgid "The MCP Adapter plugin is not active, so no MCP endpoint is served. Activate it, or install it from Plugins → Add New, where it is listed as MCP Adapter."
+msgstr "De plugin MCP Adapter is niet actief, er wordt dus geen MCP-endpoint geserveerd. Activeer hem, of installeer hem via Plugins → Nieuwe toevoegen, waar hij als MCP Adapter staat vermeld."
 
 msgid "Pretty permalinks are disabled. The MCP and OAuth endpoints are only reachable at the URLs advertised to clients when a permalink structure is set."
 msgstr "Mooie permalinks staan uit. De MCP- en OAuth-endpoints zijn alleen bereikbaar op de aan clients aangekondigde URL's als er een permalinkstructuur is ingesteld."
@@ -847,3 +847,9 @@ msgstr "Mooie permalinks staan uit. De MCP- en OAuth-endpoints zijn alleen berei
 #, php-format
 msgid "The authenticated user is not allowed to %s."
 msgstr "De geauthenticeerde gebruiker mag niet %s."
+
+msgid "This site also has the MCP Access screen of the AI plugin. What is hidden there is never published here, this plugin's own abilities included."
+msgstr "Deze site heeft ook het scherm MCP Access van de plugin AI. Wat daar is verborgen, wordt hier nooit gepubliceerd, ook de eigen vaardigheden van deze plugin niet."
+
+msgid "Open MCP Access"
+msgstr "MCP Access openen"

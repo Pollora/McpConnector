@@ -364,11 +364,11 @@ msgid "Active. It turns the registered abilities into MCP tools and serves the t
 msgstr ""
 
 #: src/Admin/Diagnostics.php:176
-msgid "Not active, so no MCP endpoint is served. Everything else on this screen keeps working — the OAuth provider, the abilities — but a client would have nothing to connect to. It is distributed from GitHub rather than wordpress.org, so it cannot be installed from the plugin screen."
+msgid "Not active, so no MCP endpoint is served. Everything else on this screen keeps working — the OAuth provider, the abilities — but a client would have nothing to connect to. Activate it, or install it from Plugins → Add New, where it is listed as MCP Adapter."
 msgstr ""
 
 #: src/Admin/Diagnostics.php:178
-msgid "Install it by hand"
+msgid "Or install it with WP-CLI"
 msgstr ""
 
 #: src/Admin/Diagnostics.php:205
@@ -1113,7 +1113,7 @@ msgid "The Abilities API is unavailable. It ships with WordPress 6.9 and later; 
 msgstr ""
 
 #: src/Support/Environment.php:168
-msgid "The MCP Adapter plugin is not active, so no MCP endpoint is served. It is not on wordpress.org and cannot be installed from the plugin screen — download it from https://github.com/WordPress/mcp-adapter and unpack it into wp-content/plugins/mcp-adapter/."
+msgid "The MCP Adapter plugin is not active, so no MCP endpoint is served. Activate it, or install it from Plugins → Add New, where it is listed as MCP Adapter."
 msgstr ""
 
 #: src/Support/Environment.php:175
@@ -1124,4 +1124,12 @@ msgstr ""
 #: src/Support/Failure.php:44
 #, php-format
 msgid "The authenticated user is not allowed to %s."
+msgstr ""
+
+#: src/Admin/SettingsPage.php
+msgid "This site also has the MCP Access screen of the AI plugin. What is hidden there is never published here, this plugin's own abilities included."
+msgstr ""
+
+#: src/Admin/SettingsPage.php
+msgid "Open MCP Access"
 msgstr ""

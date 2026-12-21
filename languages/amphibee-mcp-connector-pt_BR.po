@@ -284,11 +284,11 @@ msgstr "MCP Adapter"
 msgid "Active. It turns the registered abilities into MCP tools and serves the transport."
 msgstr "Ativo. Ele transforma as capacidades registradas em ferramentas MCP e serve o transporte."
 
-msgid "Not active, so no MCP endpoint is served. Everything else on this screen keeps working — the OAuth provider, the abilities — but a client would have nothing to connect to. It is distributed from GitHub rather than wordpress.org, so it cannot be installed from the plugin screen."
-msgstr "Inativo, então nenhum endpoint MCP é servido. Todo o resto desta tela continua funcionando — o provedor OAuth, as capacidades — mas um cliente não teria a que se conectar. Ele é distribuído pelo GitHub e não pelo wordpress.org, então não pode ser instalado pela tela de plugins."
+msgid "Not active, so no MCP endpoint is served. Everything else on this screen keeps working — the OAuth provider, the abilities — but a client would have nothing to connect to. Activate it, or install it from Plugins → Add New, where it is listed as MCP Adapter."
+msgstr "Inativo, então nenhum endpoint MCP é servido. Todo o resto desta tela continua funcionando — o provedor OAuth, as capacidades — mas um cliente não teria a que se conectar. Ative-o ou instale-o em Plugins → Adicionar novo, onde ele aparece como MCP Adapter."
 
-msgid "Install it by hand"
-msgstr "Instalar à mão"
+msgid "Or install it with WP-CLI"
+msgstr "Ou instale-o com o WP-CLI"
 
 msgid "Pretty permalinks"
 msgstr "Links permanentes amigáveis"
@@ -837,8 +837,8 @@ msgstr "Gerenciar o conteúdo do site WordPress em %s."
 msgid "The Abilities API is unavailable. It ships with WordPress 6.9 and later; on older versions, install the Abilities API feature plugin."
 msgstr "A Abilities API está indisponível. Ela vem com o WordPress 6.9 e posteriores; em versões anteriores, instale o plugin Abilities API."
 
-msgid "The MCP Adapter plugin is not active, so no MCP endpoint is served. It is not on wordpress.org and cannot be installed from the plugin screen — download it from https://github.com/WordPress/mcp-adapter and unpack it into wp-content/plugins/mcp-adapter/."
-msgstr "O plugin MCP Adapter não está ativo, então nenhum endpoint MCP é servido. Ele não está no wordpress.org e não pode ser instalado pela tela de plugins — baixe-o em https://github.com/WordPress/mcp-adapter e descompacte-o em wp-content/plugins/mcp-adapter/."
+msgid "The MCP Adapter plugin is not active, so no MCP endpoint is served. Activate it, or install it from Plugins → Add New, where it is listed as MCP Adapter."
+msgstr "O plugin MCP Adapter não está ativo, então nenhum endpoint MCP é servido. Ative-o ou instale-o em Plugins → Adicionar novo, onde ele aparece como MCP Adapter."
 
 msgid "Pretty permalinks are disabled. The MCP and OAuth endpoints are only reachable at the URLs advertised to clients when a permalink structure is set."
 msgstr "Os links permanentes amigáveis estão desativados. Os endpoints MCP e OAuth só são alcançáveis nas URLs anunciadas aos clientes se houver uma estrutura de links permanentes definida."
@@ -847,3 +847,9 @@ msgstr "Os links permanentes amigáveis estão desativados. Os endpoints MCP e O
 #, php-format
 msgid "The authenticated user is not allowed to %s."
 msgstr "O usuário autenticado não tem permissão para %s."
+
+msgid "This site also has the MCP Access screen of the AI plugin. What is hidden there is never published here, this plugin's own abilities included."
+msgstr "Este site também tem a tela MCP Access do plugin AI. O que está oculto lá nunca é publicado aqui, incluindo as capacidades deste próprio plugin."
+
+msgid "Open MCP Access"
+msgstr "Abrir o MCP Access"

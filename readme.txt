@@ -110,10 +110,9 @@ Developed and maintained by [AmphiBee](https://amphibee.fr).
 
 == Installation ==
 
-This plugin needs the [MCP Adapter](https://github.com/WordPress/mcp-adapter)
-for the MCP transport itself. The adapter is **not on wordpress.org**, so it
-cannot be installed from the plugin screen — download the zip from GitHub and
-place it in `wp-content/plugins/mcp-adapter/`.
+This plugin needs the [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/)
+for the MCP transport itself. Install it from **Plugins → Add New**, or with
+`wp plugin install mcp-adapter --activate`.
 
 A site managed with Composer can instead run `composer require
 wordpress/mcp-adapter`, and must then define `WP_MCP_AUTOLOAD` to `false`
@@ -121,12 +120,9 @@ before WordPress loads its plugins: installed that way the adapter has no
 `vendor/` of its own to find, and the constant tells it its classes are already
 autoloaded by the project.
 
-There is deliberately no `Requires Plugins: mcp-adapter` header. It would gate
-activation correctly, but the "Install now" link WordPress offers for a missing
-dependency queries wordpress.org, where the adapter is not, so installing from
-the directory would mean a refusal to activate followed by a link that leads
-nowhere. Instead nothing fatals without the adapter, and the plugin's dashboard
-states what is missing and prints the commands that fix it.
+There is no `Requires Plugins: mcp-adapter` header yet: the adapter was not on
+wordpress.org when it was left out. Nothing fatals without the adapter, and the
+plugin's dashboard states what is missing and how to install it.
 
 1. Install and activate this plugin.
 2. Install the MCP Adapter by hand, as above.
