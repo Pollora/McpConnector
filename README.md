@@ -28,7 +28,7 @@ Or download the zip from the [latest release](https://github.com/Pollora/McpConn
 | PHP | 8.3 or later |
 | WordPress | 6.9 or later, for the Abilities API in core |
 | [`pollora/abilities`](https://github.com/Pollora/abilities) | Installed by Composer. Owns the Abilities API primitives — the ability model, the JSON Schema builder, the input reader and the registration adapters. |
-| [MCP Adapter](https://github.com/WordPress/mcp-adapter) | Required for the MCP endpoint. **Not on wordpress.org**, so it cannot be installed from the plugin screen: take the zip from GitHub, or `composer require wordpress/mcp-adapter` — see [The MCP Adapter over Composer](#the-mcp-adapter-over-composer). |
+| [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) | Required for the MCP endpoint. On wordpress.org as `mcp-adapter`: install it from **Plugins → Add New**, with `wp plugin install mcp-adapter --activate`, or with `composer require wordpress/mcp-adapter` — see [The MCP Adapter over Composer](#the-mcp-adapter-over-composer). |
 | Pretty permalinks | Required |
 | HTTPS | Required by remote clients; plain HTTP is workable only locally |
 
@@ -37,14 +37,12 @@ through the core abilities REST controllers; only the MCP endpoint is missing.
 Without the Abilities API the plugin registers nothing but the OAuth provider
 keeps working.
 
-**There is deliberately no `Requires Plugins: mcp-adapter` header.** The header
-would gate activation correctly — WordPress resolves the slug against installed
-directory names, not against wordpress.org — but the "Install now" link it
-offers for a missing dependency queries wordpress.org, where the adapter is not.
-Anyone installing this plugin from the directory would meet a refusal to activate
-followed by a link that leads nowhere, and a dead end is worse than a missing
-guard rail. The dependency is enforced where it can also be explained: the
-dashboard states what is missing and prints the two commands that fix it.
+**The plugin does not declare a `Requires Plugins: mcp-adapter` header yet.** It
+was left out while the adapter was distributed from GitHub only: the "Install
+now" link WordPress offers for a missing dependency queries wordpress.org, and
+it would have led nowhere. The adapter is now listed there, so the header can be
+added in a later release. Until then the dependency is enforced where it can
+also be explained: the dashboard states what is missing and how to install it.
 
 The cost is worth knowing: WordPress no longer refuses to deactivate the adapter
 while this plugin runs, so deactivating it silently removes the MCP endpoint.
@@ -127,7 +125,7 @@ composer require wordpress/mcp-adapter
 ```
 
 It is not required from here. The adapter is needed at runtime, not to build
-this package, and a site is free to install it from the zip instead; declaring
+this package, and a site is free to install it from wordpress.org instead; declaring
 it would take that choice away and pin a version this plugin has no reason to
 have an opinion about.
 
