@@ -596,6 +596,12 @@ msgid_plural "%d abilities offered"
 msgstr[0] "%d capacidade oferecida"
 msgstr[1] "%d capacidades oferecidas"
 
+msgid "This site also has the MCP Access screen of the AI plugin. What is hidden there is never published here, this plugin's own abilities included."
+msgstr "Este site também tem a tela MCP Access do plugin AI. O que está oculto lá nunca é publicado aqui, incluindo as capacidades deste próprio plugin."
+
+msgid "Open MCP Access"
+msgstr "Abrir o MCP Access"
+
 msgid "Reads only"
 msgstr "Só lê"
 
@@ -847,9 +853,3 @@ msgstr "Os links permanentes amigáveis estão desativados. Os endpoints MCP e O
 #, php-format
 msgid "The authenticated user is not allowed to %s."
 msgstr "O usuário autenticado não tem permissão para %s."
-
-msgid "This site also has the MCP Access screen of the AI plugin. What is hidden there is never published here, this plugin's own abilities included."
-msgstr "Este site também tem a tela MCP Access do plugin AI. O que está oculto lá nunca é publicado aqui, incluindo as capacidades deste próprio plugin."
-
-msgid "Open MCP Access"
-msgstr "Abrir o MCP Access"
