@@ -217,14 +217,26 @@ final class ServerRegistry
      * have triggered it first would break the moment a site filtered that server
      * off.
      *
+     * Our own abilities are left out when the site owner hid them, in the MCP
+     * Access screen of the AI plugin or with a filter: a choice made there must
+     * hold on every MCP server of the site, this one included.
+     *
      * @return list<string> Fully-qualified ability names.
      */
     private function toolNames(): array
     {
-        wp_get_abilities();
+        $hidden = [];
+
+        foreach (wp_get_abilities() as $ability) {
+            // Only an explicit refusal counts. An ability a third-party group adds
+            // without any MCP metadata has always been published.
+            if ($ability instanceof \WP_Ability && McpExposure::isExplicit($ability) && ! McpExposure::allows($ability)) {
+                $hidden[] = $ability->get_name();
+            }
+        }
 
         $tools = array_merge(
-            AbilityRegistry::registeredAbilityNames(),
+            array_diff(AbilityRegistry::registeredAbilityNames(), $hidden),
             // Abilities other plugins registered, curated. Meta Box alone knows
             // more about this site's custom fields than we could reconstruct,
             // and republishing its abilities here means one connector rather

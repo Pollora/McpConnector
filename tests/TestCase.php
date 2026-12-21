@@ -137,6 +137,8 @@ abstract class TestCase extends BaseTestCase
         Functions\when('plugin_basename')->alias(
             static fn (string $file): string => 'mcp-connector/' . basename($file),
         );
+        // No page of another plugin is registered unless a test says so.
+        Functions\when('menu_page_url')->justReturn('');
         Functions\when('admin_url')->alias(
             static fn (string $path = ''): string => 'https://example.test/wp-admin/' . ltrim($path, '/'),
         );

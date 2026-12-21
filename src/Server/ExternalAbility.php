@@ -34,6 +34,7 @@ final class ExternalAbility
      * @param string    $description What the provider says the ability does.
      * @param bool|null $readonly    The provider's `readonly` annotation: true, false, or null when unstated.
      * @param bool|null $destructive The provider's `destructive` annotation.
+     * @param bool      $meantForMcp Whether somebody decided to expose it over MCP, rather than only declaring it public.
      */
     private function __construct(
         public readonly string $name,
@@ -42,6 +43,7 @@ final class ExternalAbility
         public readonly string $description,
         public readonly ?bool $readonly,
         public readonly ?bool $destructive,
+        public readonly bool $meantForMcp,
     ) {
     }
 
@@ -64,6 +66,7 @@ final class ExternalAbility
             description: $ability->get_description(),
             readonly: isset($annotations['readonly']) ? (bool) $annotations['readonly'] : null,
             destructive: isset($annotations['destructive']) ? (bool) $annotations['destructive'] : null,
+            meantForMcp: McpExposure::isExplicit($ability),
         );
     }
 
@@ -74,11 +77,15 @@ final class ExternalAbility
      * an implicit "harmless" — `ai-visibility/regenerate` rewrites files on disk
      * and annotates nothing — so null is treated exactly like false.
      *
+     * Reading is not harmless in itself either: `core/read-users` hands over the
+     * accounts of the site. WordPress declares it public in general, not for MCP,
+     * so it is offered and waits for an administrator to choose it.
+     *
      * @return bool True when the ability may be selected automatically.
      */
     public function isSafeByDefault(): bool
     {
-        return $this->readonly === true;
+        return $this->readonly === true && $this->meantForMcp;
     }
 
     /**

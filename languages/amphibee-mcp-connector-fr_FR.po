@@ -284,11 +284,11 @@ msgstr "MCP Adapter"
 msgid "Active. It turns the registered abilities into MCP tools and serves the transport."
 msgstr "Actif. Il transforme les capacités enregistrées en outils MCP et sert le transport."
 
-msgid "Not active, so no MCP endpoint is served. Everything else on this screen keeps working — the OAuth provider, the abilities — but a client would have nothing to connect to. It is distributed from GitHub rather than wordpress.org, so it cannot be installed from the plugin screen."
-msgstr "Inactif : aucun endpoint MCP n'est servi. Tout le reste de cet écran continue de fonctionner — le fournisseur OAuth, les capacités — mais un client n'aurait rien à quoi se connecter. Il est distribué depuis GitHub et non depuis wordpress.org : il ne peut donc pas être installé depuis l'écran des extensions."
+msgid "Not active, so no MCP endpoint is served. Everything else on this screen keeps working — the OAuth provider, the abilities — but a client would have nothing to connect to. Activate it, or install it from Plugins → Add New, where it is listed as MCP Adapter."
+msgstr "Inactif : aucun endpoint MCP n'est servi. Tout le reste de cet écran continue de fonctionner — le fournisseur OAuth, les capacités — mais un client n'aurait rien à quoi se connecter. Activez-le, ou installez-le depuis Extensions → Ajouter, où il apparaît sous le nom MCP Adapter."
 
-msgid "Install it by hand"
-msgstr "L'installer à la main"
+msgid "Or install it with WP-CLI"
+msgstr "Ou l'installer avec WP-CLI"
 
 msgid "Pretty permalinks"
 msgstr "Permaliens explicites"
@@ -596,6 +596,12 @@ msgid_plural "%d abilities offered"
 msgstr[0] "%d capacité proposée"
 msgstr[1] "%d capacités proposées"
 
+msgid "This site also has the MCP Access screen of the AI plugin. What is hidden there is never published here, this plugin's own abilities included."
+msgstr "Ce site dispose aussi de l'écran MCP Access de l'extension AI. Ce qui y est masqué n'est jamais publié ici, y compris les capacités de cette extension."
+
+msgid "Open MCP Access"
+msgstr "Ouvrir MCP Access"
+
 msgid "Reads only"
 msgstr "Lecture seule"
 
@@ -837,8 +843,8 @@ msgstr "Gérer le contenu du site WordPress à l'adresse %s."
 msgid "The Abilities API is unavailable. It ships with WordPress 6.9 and later; on older versions, install the Abilities API feature plugin."
 msgstr "L'Abilities API est indisponible. Elle est livrée avec WordPress 6.9 et suivants ; sur les versions antérieures, installez l'extension Abilities API."
 
-msgid "The MCP Adapter plugin is not active, so no MCP endpoint is served. It is not on wordpress.org and cannot be installed from the plugin screen — download it from https://github.com/WordPress/mcp-adapter and unpack it into wp-content/plugins/mcp-adapter/."
-msgstr "L'extension MCP Adapter n'est pas active, aucun endpoint MCP n'est donc servi. Elle n'est pas sur wordpress.org et ne peut pas être installée depuis l'écran des extensions — téléchargez-la sur https://github.com/WordPress/mcp-adapter et décompressez-la dans wp-content/plugins/mcp-adapter/."
+msgid "The MCP Adapter plugin is not active, so no MCP endpoint is served. Activate it, or install it from Plugins → Add New, where it is listed as MCP Adapter."
+msgstr "L'extension MCP Adapter n'est pas active, aucun endpoint MCP n'est donc servi. Activez-la, ou installez-la depuis Extensions → Ajouter, où elle apparaît sous le nom MCP Adapter."
 
 msgid "Pretty permalinks are disabled. The MCP and OAuth endpoints are only reachable at the URLs advertised to clients when a permalink structure is set."
 msgstr "Les permaliens explicites sont désactivés. Les endpoints MCP et OAuth ne sont joignables aux URL annoncées aux clients que si une structure de permaliens est définie."

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 use Pollora\McpConnector\Server\ExternalAbility;
 
-function mcpcExternalAbility(array $annotations): ExternalAbility
+function mcpcExternalAbility(array $annotations, array $meta = ['mcp' => ['public' => true]]): ExternalAbility
 {
     return ExternalAbility::fromAbility(new WP_Ability(
         'vendor/do-thing',
         'Do thing',
         'Does a thing.',
         'tools',
-        $annotations === [] ? [] : ['annotations' => $annotations],
+        ['annotations' => $annotations] + $meta,
     ));
 }
 
@@ -31,4 +31,11 @@ describe('an external ability description', function (): void {
         'writes' => [['readonly' => false, 'destructive' => false], 'Writes', false],
         'silent' => [[], 'Undeclared — the provider says nothing about what this does', false],
     ]);
+
+    it('is not safe by default when it is public in general but says nothing about MCP', function (): void {
+        $ability = mcpcExternalAbility(['readonly' => true], ['public' => true]);
+
+        expect($ability->isSafeByDefault())->toBeFalse()
+            ->and($ability->claim())->toBe('Reads only');
+    });
 });

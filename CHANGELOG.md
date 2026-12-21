@@ -7,6 +7,16 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- Abilities that are public without mentioning MCP, such as the `core/*` ones, are now offered on the settings screen. They are never selected by default: some read personal data.
+- The settings screen points to the MCP Access screen of the official AI plugin when the site has it.
+
+### Fixed
+
+- This plugin's own abilities are no longer published when the site owner hid them in MCP Access. Abilities of other plugins already followed that choice.
+- The dashboard and the notices no longer say that the MCP Adapter is missing from wordpress.org: it is listed there, and they now say how to install it.
+
 ## 3.0.0
 
 The OAuth 2.1 server now lives in [`pollora/oauth-server`](https://github.com/Pollora/oauth-server), so a project can run it without this plugin. What a site stores and exposes is unchanged: the clients, access and refresh tokens, the cron hook, the REST namespace `mcp-connector/v1`, the discovery documents and the `mcp_connector_max_registered_clients` and `mcp_connector_registration_rate_limit` filters keep their names, so a site that upgrades stays connected.

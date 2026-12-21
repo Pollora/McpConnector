@@ -19,7 +19,7 @@ MCP Connector is a WordPress plugin that exposes content management as [Model Co
 composer require pollora/mcp-connector
 ```
 
-Or download the zip from the [latest release](https://github.com/Pollora/McpConnector/releases/latest) and upload it from **Plugins → Add New**. Requires PHP 8.3+, WordPress 6.9+ and the [MCP Adapter](https://github.com/WordPress/mcp-adapter); details below.
+Or download the zip from the [latest release](https://github.com/Pollora/McpConnector/releases/latest) and upload it from **Plugins → Add New**. Requires PHP 8.3+, WordPress 6.9+ and the [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/); details below.
 
 ### Requirements
 
@@ -350,6 +350,13 @@ hand-written list of which of their abilities are value-level rather than
 structural. Meta Box ships with one: values and field definitions in, field group
 and post type editing out. A profile is data, not inference, so it fails visibly
 when a provider renames something instead of silently misclassifying it.
+
+An ability is offered here when it may be exposed over MCP, which the screen reads
+from the ability itself, as the MCP Adapter does. So it follows the **MCP Access**
+screen of the official AI plugin: what the site owner hides there is not offered
+here, and this plugin's own abilities disappear from the server too. An ability
+that is public in general but says nothing about MCP, such as the `core/*` ones,
+is offered and never selected by default.
 
 Two things are never published, whatever the settings say:
 `mcp-adapter/execute-ability`, which invokes any registered ability by name and

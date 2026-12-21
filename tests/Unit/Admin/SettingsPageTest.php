@@ -781,3 +781,17 @@ describe('rendering the clients and the assistant', function (): void {
         expect($html)->toContain('mcpc-setup')->toContain('Step 1 of 4');
     });
 });
+
+describe('the note about MCP Access', function (): void {
+    it('is shown only when the site has that screen', function (string $url, bool $shown): void {
+        Functions\when('menu_page_url')->alias(static fn (string $slug): string => $slug === 'ai-mcp-access' ? $url : '');
+
+        $html = adminsettingsRender();
+
+        expect(str_contains($html, 'What is hidden there is never published here'))->toBe($shown)
+            ->and(str_contains($html, 'href="https://example.test/wp-admin/tools.php?page=ai-mcp-access"'))->toBe($shown);
+    })->with([
+        'with the AI plugin' => ['https://example.test/wp-admin/tools.php?page=ai-mcp-access', true],
+        'without it' => ['', false],
+    ]);
+});

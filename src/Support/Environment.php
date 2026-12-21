@@ -37,8 +37,7 @@ final class Environment
      * Whether the MCP Adapter plugin is active.
      *
      * The adapter turns registered abilities into MCP tools and mounts the
-     * JSON-RPC transport on the REST API. It is distributed from GitHub rather
-     * than wordpress.org, so it cannot be installed from the plugin screen.
+     * JSON-RPC transport on the REST API. It is on wordpress.org as `mcp-adapter`.
      *
      * @return bool True when an MCP server can be created.
      */
@@ -166,7 +165,7 @@ final class Environment
 
         if (! self::hasMcpAdapter()) {
             $problems['mcp-adapter'] = __(
-                'The MCP Adapter plugin is not active, so no MCP endpoint is served. It is not on wordpress.org and cannot be installed from the plugin screen — download it from https://github.com/WordPress/mcp-adapter and unpack it into wp-content/plugins/mcp-adapter/.',
+                'The MCP Adapter plugin is not active, so no MCP endpoint is served. Activate it, or install it from Plugins → Add New, where it is listed as MCP Adapter.',
                 'amphibee-mcp-connector',
             );
         }

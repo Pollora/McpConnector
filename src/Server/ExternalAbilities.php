@@ -138,7 +138,7 @@ final class ExternalAbilities
      * Two sources, in order. A shipped profile, when one exists for the provider —
      * that is how "read plus value writes" is achieved for Meta Box without
      * inventing a rule that pretends to generalise. Otherwise the only trustworthy
-     * signal, an explicit `readonly` annotation.
+     * signal, an explicit `readonly` annotation, on an ability meant for MCP.
      *
      * @param string $provider Provider namespace.
      *
@@ -221,14 +221,12 @@ final class ExternalAbilities
             return false;
         }
 
-        $meta = $ability->get_meta();
-
-        // A provider opting an ability out of MCP is a decision we respect
-        // rather than second-guess.
-        if (empty($meta['mcp']['public'])) {
+        // A provider, or the site owner, opting an ability out of MCP is a
+        // decision we respect rather than second-guess.
+        if (! McpExposure::allows($ability)) {
             return false;
         }
 
-        return ($meta['mcp']['type'] ?? 'tool') === 'tool';
+        return ($ability->get_meta()['mcp']['type'] ?? 'tool') === 'tool';
     }
 }
