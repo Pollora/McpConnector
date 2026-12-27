@@ -173,18 +173,11 @@ final class Diagnostics
             'id' => 'mcp-adapter',
             'status' => self::FAIL,
             'label' => __('MCP Adapter', 'amphibee-mcp-connector'),
-            'detail' => __('Not active, so no MCP endpoint is served. Everything else on this screen keeps working — the OAuth provider, the abilities — but a client would have nothing to connect to. It is distributed from GitHub rather than wordpress.org, so it cannot be installed from the plugin screen.', 'amphibee-mcp-connector'),
+            'detail' => __('Not active, so no MCP endpoint is served. Everything else on this screen keeps working — the OAuth provider, the abilities — but a client would have nothing to connect to. Activate it, or install it from Plugins → Add New, where it is listed as MCP Adapter.', 'amphibee-mcp-connector'),
             'fix' => [
-                'title' => __('Install it by hand', 'amphibee-mcp-connector'),
+                'title' => __('Or install it with WP-CLI', 'amphibee-mcp-connector'),
                 'lines' => [
-                    ['text' => 'https://github.com/WordPress/mcp-adapter', 'kind' => 'plain'],
-                    ['text' => '', 'kind' => 'plain'],
-                    ['text' => '# unpack the archive so that this path exists', 'kind' => 'plain'],
-                    ['text' => 'wp-content/plugins/mcp-adapter/mcp-adapter.php', 'kind' => 'right'],
-                    ['text' => '', 'kind' => 'plain'],
-                    ['text' => '# then build its autoloader without the development packages', 'kind' => 'plain'],
-                    ['text' => 'cd wp-content/plugins/mcp-adapter', 'kind' => 'right'],
-                    ['text' => 'composer dump-autoload --no-dev --optimize', 'kind' => 'right'],
+                    ['text' => 'wp plugin install mcp-adapter --activate', 'kind' => 'right'],
                 ],
             ],
         ];

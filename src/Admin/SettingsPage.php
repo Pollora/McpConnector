@@ -1145,6 +1145,7 @@ final class SettingsPage
         $available = $external->available();
 
         printf('<h3 class="mcpc-subhead">%s</h3>', esc_html__('Abilities from other plugins', 'amphibee-mcp-connector'));
+        self::renderMcpAccessNote();
 
         if ($available === []) {
             printf(
@@ -1212,6 +1213,29 @@ final class SettingsPage
 
             echo '</div>';
         }
+    }
+
+    /**
+     * Point to the MCP Access screen of the AI plugin, when the site has it.
+     *
+     * Two screens that both speak of exposing abilities need to say which one
+     * decides what: that one says what may be exposed, this one picks from it.
+     */
+    private static function renderMcpAccessNote(): void
+    {
+        // Empty unless the page is registered, so there is no need to know the plugin.
+        $url = menu_page_url('ai-mcp-access', false);
+
+        if ($url === '') {
+            return;
+        }
+
+        printf(
+            '<p class="mcpc-note">%s <a href="%s">%s</a></p>',
+            esc_html__('This site also has the MCP Access screen of the AI plugin. What is hidden there is never published here, this plugin\'s own abilities included.', 'amphibee-mcp-connector'),
+            esc_url($url),
+            esc_html__('Open MCP Access', 'amphibee-mcp-connector'),
+        );
     }
 
     /**

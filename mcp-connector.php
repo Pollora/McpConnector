@@ -11,26 +11,19 @@
  * Text Domain: amphibee-mcp-connector
  * Domain Path: /languages
  *
- * ⚠️ There is deliberately no `Requires Plugins: mcp-adapter` header, and that
- * is a decision rather than an oversight.
+ * There is no `Requires Plugins: mcp-adapter` header yet. The MCP Adapter really
+ * is required for the MCP transport, but it was distributed from GitHub only when
+ * the header was left out, and the "Install now" link WordPress offers for a
+ * missing dependency queries wordpress.org: it would have led nowhere. The adapter
+ * is listed there now, so the header can be added in a later release.
  *
- * The header would be accurate — the MCP Adapter really is required for the MCP
- * transport, and WordPress resolves the slug against installed directory names
- * rather than against wordpress.org, so the activation gate would work. What
- * does not work is the other half: the "Install now" link WordPress offers for a
- * missing dependency queries wordpress.org, and the adapter is not there. Anyone
- * installing this plugin from the directory would meet a refusal to activate
- * followed by a link that leads nowhere. A dead end is worse than a missing
- * guard rail.
+ * Until then the dependency is enforced where it can also be explained: nothing
+ * fatals without the adapter, the OAuth provider and the abilities keep working,
+ * and the settings screen says what is missing and how to install it. See
+ * {@see \Pollora\McpConnector\Support\Environment} for the runtime guards and
+ * {@see \Pollora\McpConnector\Admin\Diagnostics} for the remedy it prints.
  *
- * So the dependency is enforced where it can also be explained: nothing fatals
- * without the adapter, the OAuth provider and the abilities keep working, and
- * the settings screen states in one line what is missing and the two commands
- * that fix it. See {@see \Pollora\McpConnector\Support\Environment} for the
- * runtime guards and {@see \Pollora\McpConnector\Admin\Diagnostics} for the
- * remedy it prints.
- *
- * What is lost with the header: WordPress no longer refuses to deactivate the
+ * What is lost without the header: WordPress no longer refuses to deactivate the
  * adapter while this plugin is running. Deactivating it now silently removes the
  * MCP endpoint, and the dashboard is where that becomes visible.
  *

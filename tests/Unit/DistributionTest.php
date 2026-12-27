@@ -73,11 +73,10 @@ describe('plugin header', function (): void {
         expect($this->header['License'])->toBe($this->composer['license']);
     });
 
-    it('does not declare Requires Plugins, which would be a dead end from the directory', function (): void {
-        // The adapter is on GitHub, not wordpress.org. With the header, anyone
-        // installing from the directory meets a refusal to activate followed by
-        // an "Install now" link that resolves to nothing. See the file's own
-        // header comment for what is given up in exchange.
+    it('does not declare Requires Plugins yet', function (): void {
+        // Adding it makes WordPress refuse to activate the plugin without the
+        // adapter: a change of behaviour to make on purpose, in a release that
+        // says so. See the file's own header comment.
         expect($this->header)->not->toHaveKey('Requires Plugins');
     });
 });

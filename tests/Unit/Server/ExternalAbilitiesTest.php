@@ -81,6 +81,22 @@ describe('what is on offer', function (): void {
         expect(extabilitiesNames(extabilitiesFor(['ability_namespace' => 'wp-mcp'])->available()))->toBe(['acme' => ['acme/default', 'acme/tool']]);
     });
 
+    it('offers an ability that is public in general, without selecting it', function (): void {
+        extabilitiesProvide([
+            extabilitiesMake('core/read-users', ['public' => true, 'annotations' => ['readonly' => true]]),
+            extabilitiesMake('core/read-content', ['public' => true, 'mcp' => ['public' => true], 'annotations' => ['readonly' => true]]),
+        ]);
+
+        expect(extabilitiesNames(extabilitiesFor()->available()))->toBe(['core' => ['core/read-content', 'core/read-users']])
+            ->and(extabilitiesFor()->selected())->toBe(['core/read-content']);
+    });
+
+    it('drops an ability hidden since it was chosen', function (): void {
+        extabilitiesProvide([extabilitiesMake('acme/write', ['public' => true, 'mcp' => ['public' => false]])]);
+
+        expect(extabilitiesFor(['external_abilities_reviewed' => true, 'external_abilities' => ['acme/write']])->selected())->toBe([]);
+    });
+
     it('takes the provider from the first segment of the name, not the second', function (): void {
         extabilitiesProvide([extabilitiesMake('first/second')]);
 
