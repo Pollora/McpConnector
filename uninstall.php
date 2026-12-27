@@ -56,7 +56,9 @@ function mcp_connector_uninstall_site(): void
     // derive them from, and a LIKE query over the options table would find
     // nothing at all on a site with a persistent object cache. They are
     // single-use and live five minutes; anything still present at uninstall
-    // time expires on its own.
+    // time expires on its own. The same holds for `mcp_connector_oauth_client_doc_*`,
+    // the cached metadata documents of clients: keyed by a hash of an address
+    // nothing lists, and expiring by themselves.
 }
 
 /**

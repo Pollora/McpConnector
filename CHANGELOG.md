@@ -9,6 +9,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- A client may identify itself with the address of its metadata document (OAuth Client ID Metadata Documents), as the Model Context Protocol of 2026-07-28 recommends, through `pollora/oauth-server` 0.2. It follows the « Let clients register themselves » setting; the `mcp_connector_oauth_client_host_allowed` filter decides on hosts. Needs the PHP cURL extension; without it, or behind a WordPress HTTP proxy, such a document is not fetched.
 - Abilities that are public without mentioning MCP, such as the `core/*` ones, are now offered on the settings screen. They are never selected by default: some read personal data.
 - The settings screen points to the MCP Access screen of the official AI plugin when the site has it.
 

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2f498f319f82c26a25b298620658f741",
+    "content-hash": "700a847da80e26fe402728a94d92ab2e",
     "packages": [
         {
             "name": "pollora/abilities",
@@ -131,19 +131,20 @@
         },
         {
             "name": "pollora/oauth-server",
-            "version": "v0.1.0",
+            "version": "v0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Pollora/oauth-server.git",
-                "reference": "32fdcbf35c8de57d62ab70d33bf3a54028c82f1c"
+                "reference": "b0909a380d2d61b4ed8c1c1876530e829c6d5881"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Pollora/oauth-server/zipball/32fdcbf35c8de57d62ab70d33bf3a54028c82f1c",
-                "reference": "32fdcbf35c8de57d62ab70d33bf3a54028c82f1c",
+                "url": "https://api.github.com/repos/Pollora/oauth-server/zipball/b0909a380d2d61b4ed8c1c1876530e829c6d5881",
+                "reference": "b0909a380d2d61b4ed8c1c1876530e829c6d5881",
                 "shasum": ""
             },
             "require": {
+                "ext-curl": "*",
                 "php": "^8.3"
             },
             "require-dev": {
@@ -186,10 +187,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Pollora/oauth-server/issues",
-                "source": "https://github.com/Pollora/oauth-server/tree/v0.1.0"
+                "source": "https://github.com/Pollora/oauth-server/tree/v0.2.0"
             },
-            "time": "2026-12-17T16:06:26+00:00",
-            "published-time": "2026-12-17T16:24:52+00:00"
+            "time": "2026-12-27T13:10:36+00:00",
+            "published-time": "2026-12-27T13:34:37+00:00"
         }
     ],
     "packages-dev": [

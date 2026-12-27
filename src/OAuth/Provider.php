@@ -59,6 +59,8 @@ final class Provider
             nonceAction: 'mcp_connector_authorize',
             maxClientsFilter: 'mcp_connector_max_registered_clients',
             rateLimitFilter: 'mcp_connector_registration_rate_limit',
+            documentPrefix: 'mcp_connector_oauth_client_doc_',
+            clientHostFilter: 'mcp_connector_oauth_client_host_allowed',
         );
     }
 
