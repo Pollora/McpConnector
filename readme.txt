@@ -4,7 +4,7 @@ Tags: mcp, model-context-protocol, ai, oauth, abilities-api
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 3.0.0
+Stable tag: 3.1.0
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -238,6 +238,12 @@ The Abilities API, which the tools are registered through, arrived in core in
 5. The end-to-end connection test, having run: seven steps over real loopback HTTP, from the discovery documents to a tool list fetched with a token it obtained itself.
 
 == Changelog ==
+
+= 3.1.0 =
+
+* Added: a client may identify itself with the address of its metadata document (needs the PHP cURL extension).
+* Added: abilities public without mentioning MCP are offered on the settings screen, never selected by default.
+* Fixed: the plugin's own abilities are no longer published when hidden in the MCP Access screen of the AI plugin.
 
 = 3.0.0 =
 
