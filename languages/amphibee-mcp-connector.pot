@@ -864,7 +864,7 @@ msgid "Let clients register themselves"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1308
-msgid "RFC 7591, and what makes a one-click connection possible. Registering grants nothing on its own: a user still has to approve the request on the consent screen, holding the capability above. Turn it off to require that every application be created by hand."
+msgid "A client registers (RFC 7591) or identifies itself with the address of a metadata document, which the Model Context Protocol now recommends. Neither grants anything on its own: a user still has to approve the request on the consent screen, holding the capability above. Turn it off to require that every application be created by hand."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1317

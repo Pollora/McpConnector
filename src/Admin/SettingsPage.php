@@ -1329,7 +1329,7 @@ final class SettingsPage
         Field::toggle(
             'dynamic_registration_open',
             __('Let clients register themselves', 'amphibee-mcp-connector'),
-            __('RFC 7591, and what makes a one-click connection possible. Registering grants nothing on its own: a user still has to approve the request on the consent screen, holding the capability above. Turn it off to require that every application be created by hand.', 'amphibee-mcp-connector'),
+            __('A client registers (RFC 7591) or identifies itself with the address of a metadata document, which the Model Context Protocol now recommends. Neither grants anything on its own: a user still has to approve the request on the consent screen, holding the capability above. Turn it off to require that every application be created by hand.', 'amphibee-mcp-connector'),
             $settings->dynamicRegistrationOpen,
         );
 

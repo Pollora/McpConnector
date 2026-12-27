@@ -647,8 +647,8 @@ msgstr "Serve gli endpoint di discovery, autorizzazione, token e registrazione. 
 msgid "Let clients register themselves"
 msgstr "Lasciare che i client si registrino da sé"
 
-msgid "RFC 7591, and what makes a one-click connection possible. Registering grants nothing on its own: a user still has to approve the request on the consent screen, holding the capability above. Turn it off to require that every application be created by hand."
-msgstr "La RFC 7591, e ciò che rende possibile una connessione con un clic. Registrarsi non concede nulla di per sé: un utente deve comunque approvare la richiesta nella schermata di consenso, avendo il permesso qui sopra. Disattivatelo per esigere che ogni applicazione sia creata a mano."
+msgid "A client registers (RFC 7591) or identifies itself with the address of a metadata document, which the Model Context Protocol now recommends. Neither grants anything on its own: a user still has to approve the request on the consent screen, holding the capability above. Turn it off to require that every application be created by hand."
+msgstr "Un client si registra (RFC 7591) oppure si identifica con l'indirizzo di un documento di metadati, come ora raccomanda il Model Context Protocol. Nessuna delle due vie concede alcunché di per sé: un utente deve comunque approvare la richiesta nella schermata di consenso, disponendo del permesso indicato sopra. Disattivate l'impostazione per richiedere che ogni applicazione sia creata a mano."
 
 msgid "Read-only mode is on, so the write-side tools are absent from the tool list whatever the Tools panel says."
 msgstr "La modalità di sola lettura è attiva, quindi gli strumenti di scrittura sono assenti dall'elenco, qualunque cosa dica il pannello Strumenti."
