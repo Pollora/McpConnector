@@ -4,7 +4,7 @@ Tags: mcp, model-context-protocol, ai, oauth, abilities-api
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -239,6 +239,10 @@ The Abilities API, which the tools are registered through, arrived in core in
 
 == Changelog ==
 
+= 3.1.1 =
+
+* Security: an access token is now honoured by REST requests only, and the consent screen no longer redirects before sign-in. Update as soon as possible.
+
 = 3.1.0 =
 
 * Added: a client may identify itself with the address of its metadata document (needs the PHP cURL extension).
@@ -327,6 +331,9 @@ First public release.
 * German, Spanish, French, Italian, Dutch and Brazilian Portuguese translations of every user-facing string.
 
 == Upgrade Notice ==
+
+= 3.1.1 =
+Security release, update now. Then review the Applications list and revoke any write access you do not recognise.
 
 = 3.0.0 =
 Nothing to do after updating: connected clients stay connected. Code that used the classes under Pollora\McpConnector\OAuth must use Pollora\OAuthServer.
