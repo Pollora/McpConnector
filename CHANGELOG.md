@@ -7,6 +7,13 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## 3.1.1
+
+### Security
+
+- Takes `pollora/oauth-server` 0.2.1: an access token is honoured by REST requests only, the consent screen refuses a request that carries one, and nothing is redirected to a client before the visitor has signed in with an account allowed to connect applications.
+- The update does not revoke tokens already issued. Check **Settings → MCP Connector → Applications** and revoke any write access you do not recognise.
+
 ## 3.1.0
 
 ### Added

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AmphiBee MCP Connector
  * Description: Exposes WordPress content management as Model Context Protocol tools, with a built-in OAuth 2.1 provider so remote clients such as Claude can connect to the site.
- * Version: 3.1.0
+ * Version: 3.1.1
  * Author: AmphiBee
  * Author URI: https://amphibee.fr
  * Requires PHP: 8.3
@@ -41,7 +41,7 @@ defined('ABSPATH') || exit;
  *
  * @var string
  */
-const VERSION = '3.1.0';
+const VERSION = '3.1.1';
 
 /**
  * Absolute path to the plugin's main file.
