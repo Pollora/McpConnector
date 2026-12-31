@@ -244,7 +244,7 @@ The Abilities API, which the tools are registered through, arrived in core in
 * Security: stricter redirect URIs and client names, a warning on the consent screen for self-registered clients, a code presented twice revokes its tokens, repeated wrong secrets are answered 429, and one address keeps at most ten registrations that never connected.
 * Security: abilities returning text written by others declare themselves untrusted, which pollora/adi uses to ask a person before the writes that follow.
 * Added: writing abilities can tell what they would change and put it back, for PHP code such as pollora/adi. No new tool.
-* Fixed: backslashes are kept on write, block JSON included; a page template the theme lacks is refused; an undated draft has an empty date.
+* Fixed: backslashes are kept on write, block JSON included; a page template the theme lacks is refused.
 
 = 3.2.0 =
 

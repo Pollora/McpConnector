@@ -30,7 +30,6 @@ The tools a client sees are the same 29, in the same groups and with the same re
 
 - Backslashes are no longer lost when a post, a term, a menu, a menu item, a media or a meta value is written, block JSON included.
 - `create-post` and `update-post` refuse a page template the active theme lacks. It used to be stored, after which every later update of the post failed.
-- The date of a draft that has none of its own is read as empty, so an unchanged draft no longer looks changed.
 
 ## 3.2.0
 
