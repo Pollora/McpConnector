@@ -7,6 +7,12 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## 3.2.0
+
+### Added
+
+- An ability may name a scope of its own (`meta.oauth_scope`, with `meta.oauth_scope_description`): the consent screen offers it, and a token needs it to call that ability, in place of `write`, reading included. The abilities of `pollora/adi` use `adi:run`: connect an application again to grant it.
+
 ## 3.1.1
 
 ### Security

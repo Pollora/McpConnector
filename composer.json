@@ -27,7 +27,7 @@
         "php": ">=8.3",
         "pollora/abilities": "^1.2",
         "pollora/content-abilities": "^0.1",
-        "pollora/oauth-server": "^0.2.1"
+        "pollora/oauth-server": "^0.3.0"
     },
     "require-dev": {
         "antecedent/patchwork": "^2.2.6",

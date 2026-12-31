@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Pollora\McpConnector\OAuth;
 
+use Pollora\McpConnector\Server\ExternalScopeGate;
 use Pollora\McpConnector\Server\ServerRegistry;
 use Pollora\McpConnector\Settings;
 use Pollora\OAuthServer\Configuration;
@@ -77,6 +78,7 @@ final class Provider
             capability: static fn (): string => Settings::current()->requiredCapability,
             registrationOpen: static fn (): bool => Settings::current()->dynamicRegistrationOpen,
             names: self::names(),
+            scopes: static fn (): array => ExternalScopeGate::declaredScopes(),
         );
     }
 }
