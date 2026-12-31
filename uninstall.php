@@ -58,7 +58,9 @@ function mcp_connector_uninstall_site(): void
     // single-use and live five minutes; anything still present at uninstall
     // time expires on its own. The same holds for `mcp_connector_oauth_client_doc_*`,
     // the cached metadata documents of clients: keyed by a hash of an address
-    // nothing lists, and expiring by themselves.
+    // nothing lists, and expiring by themselves. So do the two counters the OAuth
+    // server keys by a hash of a caller's address: registration attempts (an hour)
+    // and wrong client secrets (ten minutes).
 }
 
 /**
