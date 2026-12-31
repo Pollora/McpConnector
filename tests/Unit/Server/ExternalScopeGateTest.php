@@ -85,3 +85,31 @@ describe('the scope gate on another plugin\'s abilities', function (): void {
         expect($registered)->toBe([['wp_register_ability_args', 10, 2]]);
     });
 });
+
+describe('an ability that names its scope', function (): void {
+    $gated = static function (ExternalScopeGate $gate, mixed $scope, bool $readonly = false): callable {
+        return $gate->gate([
+            'permission_callback' => static fn (): bool => true,
+            'meta' => ['annotations' => ['readonly' => $readonly], 'oauth_scope' => $scope],
+        ], 'adi/run-agent')['permission_callback'];
+    };
+
+    it('asks a token for that scope, to write and to read', function (bool $readonly) use ($gated): void {
+        $permission = $gated($this->gate, 'adi:run', $readonly);
+
+        Scope::setCurrent(['read', 'write']);
+        expect($permission())->toBeInstanceOf(WP_Error::class);
+
+        Scope::setCurrent(['read', 'adi:run']);
+        expect($permission())->toBeTrue();
+
+        Scope::setCurrent(null);
+        expect($permission())->toBeTrue();
+    })->with([false, true]);
+
+    it('keeps the write rule for a name that could pass for a lesser scope', function (mixed $scope) use ($gated): void {
+        Scope::setCurrent(['read']);
+
+        expect(($gated($this->gate, $scope))())->toBeInstanceOf(WP_Error::class);
+    })->with(['read', 'write', '', 7]);
+});

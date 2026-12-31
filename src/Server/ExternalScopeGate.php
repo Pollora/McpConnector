@@ -21,6 +21,11 @@ defined('ABSPATH') || exit;
  * Every ability that does not claim `readonly` in its annotations is therefore
  * wrapped, as it is registered, with the same check. A request that carries no
  * token is not affected: the scope is only recorded for a bearer token.
+ *
+ * An ability may name a scope of its own in `meta.oauth_scope`, such as
+ * `adi:run`, with the sentence for the consent screen in
+ * `meta.oauth_scope_description`. A token then needs that scope, in place of
+ * `write`, and needs it to read too.
  */
 final class ExternalScopeGate
 {
@@ -54,22 +59,68 @@ final class ExternalScopeGate
         }
 
         $permission = $args['permission_callback'] ?? null;
+        $scope = self::namedScope($args['meta'] ?? null);
 
-        if (! is_callable($permission) || self::claimsReadOnly($args)) {
+        if (! is_callable($permission) || ($scope === null && self::claimsReadOnly($args))) {
             return $args;
         }
 
-        $args['permission_callback'] = static function (mixed ...$arguments) use ($permission): mixed {
-            if (! Scope::currentAllowsWrite()) {
+        $args['permission_callback'] = static function (mixed ...$arguments) use ($permission, $scope): mixed {
+            if ($scope === null && ! Scope::currentAllowsWrite()) {
                 return Failure::forbidden(
                     'change the site: the connected application was granted read-only access',
                 );
+            }
+
+            if ($scope !== null && ! Scope::currentAllows($scope)) {
+                return Failure::forbidden(sprintf(
+                    'do this: the connected application was not granted "%s". Connect it again and grant it',
+                    $scope,
+                ));
             }
 
             return $permission(...$arguments);
         };
 
         return $args;
+    }
+
+    /**
+     * The scopes the registered abilities name, with their sentences, for the
+     * authorization server to offer.
+     *
+     * @return array<string, string>
+     */
+    public static function declaredScopes(): array
+    {
+        if (! function_exists('wp_get_abilities') || ! did_action('init')) {
+            return [];
+        }
+
+        $scopes = [];
+
+        foreach (wp_get_abilities() as $ability) {
+            $meta = $ability->get_meta();
+            $scope = self::namedScope($meta);
+            $description = $meta['oauth_scope_description'] ?? null;
+
+            if ($scope !== null && is_string($description) && McpExposure::allows($ability)) {
+                $scopes[$scope] = $description;
+            }
+        }
+
+        return $scopes;
+    }
+
+    /**
+     * The scope an ability names. Always `owner:right`: none can pass for `read` or
+     * `write` and so ask for less than the rule it replaces.
+     */
+    private static function namedScope(mixed $meta): ?string
+    {
+        $scope = is_array($meta) ? ($meta['oauth_scope'] ?? null) : null;
+
+        return is_string($scope) && preg_match('/^[a-z0-9_-]+:[a-z0-9_-]+\z/', $scope) === 1 ? $scope : null;
     }
 
     /**

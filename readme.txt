@@ -4,7 +4,7 @@ Tags: mcp, model-context-protocol, ai, oauth, abilities-api
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 3.1.1
+Stable tag: 3.2.0
 License: MIT
 License URI: https://opensource.org/license/mit
 
