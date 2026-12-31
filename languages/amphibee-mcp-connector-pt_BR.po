@@ -2,7 +2,7 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: AmphiBee MCP Connector 3.0.0\n"
+"Project-Id-Version: AmphiBee MCP Connector 3.3.0\n"
 "Report-Msgid-Bugs-To: https://amphibee.fr\n"
 "POT-Creation-Date: 2026-12-17T16:18:33+01:00\n"
 "PO-Revision-Date: 2026-08-27 12:00+0000\n"

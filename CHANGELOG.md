@@ -7,6 +7,31 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## 3.3.0
+
+The tools a client sees are the same 29, in the same groups and with the same read-only mode. No setting, table or option is added, and connected clients stay connected.
+
+### Security
+
+- Takes `pollora/oauth-server` 0.3.1:
+  - a redirect URI with a space, a control character, a backslash, a direction mark or user information is refused;
+  - direction marks, control characters and zero-width spaces are removed from client names, and the consent screen says that a self-registered client is unverified and where access goes;
+  - an authorization code presented a second time revokes the tokens it granted;
+  - 30 wrong client secrets from one address for one client are answered 429 for ten minutes;
+  - one address keeps at most ten registrations that never connected: the next one replaces its oldest. Behind a reverse proxy, every visitor may share that address.
+- A project that installs the plugin with Composer gets this version with `composer update pollora/oauth-server`.
+- Takes `pollora/content-abilities` 0.2.3: the abilities that can return text written by others than the site's trusted editors declare `meta.untrusted`. `pollora/adi`, when installed, then holds for a person the writes a run asks for after calling one of them.
+
+### Added
+
+- Each of the writing abilities can say what it would change, without writing, and put it back (`pollora/abilities` 1.3). Removing for good cannot be undone: deleting a term, a media file, a menu item, or a post with `force`. This is a PHP interface for code such as `pollora/adi`, which checks the rights itself before calling it: it adds no MCP tool, no REST route and no screen.
+
+### Fixed
+
+- Backslashes are no longer lost when a post, a term, a menu, a menu item, a media or a meta value is written, block JSON included.
+- `create-post` and `update-post` refuse a page template the active theme lacks. It used to be stored, after which every later update of the post failed.
+- The date of a draft that has none of its own is read as empty, so an unchanged draft no longer looks changed.
+
 ## 3.2.0
 
 ### Added

@@ -4,7 +4,7 @@ Tags: mcp, model-context-protocol, ai, oauth, abilities-api
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 3.2.0
+Stable tag: 3.3.0
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -239,6 +239,17 @@ The Abilities API, which the tools are registered through, arrived in core in
 
 == Changelog ==
 
+= 3.3.0 =
+
+* Security: stricter redirect URIs and client names, a warning on the consent screen for self-registered clients, a code presented twice revokes its tokens, repeated wrong secrets are answered 429, and one address keeps at most ten registrations that never connected.
+* Security: abilities returning text written by others declare themselves untrusted, which pollora/adi uses to ask a person before the writes that follow.
+* Added: writing abilities can tell what they would change and put it back, for PHP code such as pollora/adi. No new tool.
+* Fixed: backslashes are kept on write, block JSON included; a page template the theme lacks is refused; an undated draft has an empty date.
+
+= 3.2.0 =
+
+* Added: an ability may name an OAuth scope of its own, which the consent screen offers and a token then needs to call it.
+
 = 3.1.1 =
 
 * Security: an access token is now honoured by REST requests only, and the consent screen no longer redirects before sign-in. Update as soon as possible.
@@ -331,6 +342,9 @@ First public release.
 * German, Spanish, French, Italian, Dutch and Brazilian Portuguese translations of every user-facing string.
 
 == Upgrade Notice ==
+
+= 3.3.0 =
+Security hardening, update soon. Tools and settings are unchanged and connected clients stay connected. A redirect URI containing user information or a space is no longer accepted at registration.
 
 = 3.1.1 =
 Security release, update now. Then review the Applications list and revoke any write access you do not recognise.

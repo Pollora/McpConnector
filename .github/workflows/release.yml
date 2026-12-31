@@ -125,7 +125,7 @@ jobs:
           # assets/ and languages/ are not decoration: without the stylesheet the
           # settings screen renders unstyled, and without the catalogues it
           # renders in English on a site that has translations.
-          for required in vendor/pollora/abilities/bootstrap.php vendor/pollora/content-abilities/bootstrap.php vendor/pollora/content-abilities/languages vendor/pollora/oauth-server/bootstrap.php vendor/pollora/oauth-server/languages mcp-connector.php uninstall.php readme.txt README.md LICENSE CHANGELOG.md src assets/admin.css assets/admin.js languages/amphibee-mcp-connector.pot vendor/autoload.php; do
+          for required in vendor/pollora/abilities/bootstrap.php vendor/pollora/abilities/wordpress/PreviewableAbility.php vendor/pollora/content-abilities/bootstrap.php vendor/pollora/content-abilities/languages vendor/pollora/oauth-server/bootstrap.php vendor/pollora/oauth-server/languages mcp-connector.php uninstall.php readme.txt README.md LICENSE CHANGELOG.md src assets/admin.css assets/admin.js languages/amphibee-mcp-connector.pot vendor/autoload.php; do
             if [[ ! -e "$required" ]]; then
               echo "::error::${required} is missing from the build"
               failed=1
